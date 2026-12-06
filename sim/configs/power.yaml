@@ -1,0 +1,26 @@
+# Tham số công suất, ắc quy và link budget. Mỗi khóa có nguồn hoặc ghi rõ "giả định".
+lte_sector_w: 250
+nr_aau_w_full: 1000
+nr_nes_factor: 0.72
+sectors_per_site: 3
+site_overhead_w: 300
+battery_wh: 9600
+battery_dod: 0.7
+initial_soc_range: [0.6, 1.0]
+eirp_dbm: 59
+rx_threshold_dbm: -110
+ue_height_m: 1.5
+default_site_height_m: 30
+sources:
+  lte_sector_w: "Giả định (một sóng mang LTE băng thấp, tải thấp); phân tích độ nhạy 150/400 W"
+  nr_aau_w_full: "Huawei qua Fierce Network: AAU 64T64R tối đa ~1-1,4 kW; lấy cận dưới"
+  nr_nes_factor: "Bản nháp 3GPP TR 38.864: cell DTX/DRX (A-4) tiết kiệm trung bình 27,7%; cần bản cuối"
+  sectors_per_site: "Giả định trạm macro 3 sector"
+  site_overhead_w: "Giả định (truyền dẫn, điều khiển, làm mát tối thiểu)"
+  battery_wh: "Giả định 48 V x 200 Ah; phân tích độ nhạy 4800/19200 Wh"
+  battery_dod: "Vallero, Meo, Brozzo Doda, Computer Networks 2026: DoD tối đa 70%"
+  initial_soc_range: "Giả định: ắc quy cũ, tình trạng không rõ"
+  eirp_dbm: "Giả định macro LTE900"
+  rx_threshold_dbm: "Giả định ngưỡng thu tương đương RSRP -110 dBm"
+  ue_height_m: "Chuẩn mô hình Hata"
+  default_site_height_m: "Giả định khi OpenCelliD không có chiều cao"
