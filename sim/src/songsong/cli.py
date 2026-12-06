@@ -71,9 +71,7 @@ def _cmd_sites(args) -> int:
 
 
 def build_world(cfg, root: Path):
-    import hashlib
-    from dataclasses import astuple
-
+    from songsong.cache import coverage_cache_key
     from songsong.radio.coverage import CoverageMap, build_coverage
     from songsong.runner import World
     from songsong.types import Site
@@ -82,15 +80,16 @@ def build_world(cfg, root: Path):
     df = pd.read_csv(sites_csv)
     sites = [Site(r.site_id, r.operator, float(r.lon), float(r.lat), float(r.height_m),
                   tuple(str(r.layers).split("|")), bool(r.hardened), bool(r.synthetic)) for r in df.itertuples()]
-    key = hashlib.sha256(sites_csv.read_bytes() + repr(astuple(cfg.power)).encode()).hexdigest()[:12]
+    raw = root / "data" / "raw"
+    dems = [raw / f"{n}.tif" for n in fetch.dem_tile_names(cfg.region)]
+    pop_path = raw / "vnm_ppp_2020_constrained.tif"
+    key = coverage_cache_key(cfg.region, cfg.power, sites_csv, dems, pop_path)
     cache = root / "data" / "cache" / f"coverage_{cfg.region.name}_{key}.npz"
     if cache.exists():
         z = np.load(cache)
         cmap = CoverageMap(z["cov"], z["pop"], z["hamlet"], list(z["site_ids"]), z["lonlat"])
     else:
-        raw = root / "data" / "raw"
-        dems = [raw / f"{n}.tif" for n in fetch.dem_tile_names(cfg.region)]
-        cmap = build_coverage(sites, cfg.region, dems, raw / "vnm_ppp_2020_constrained.tif", None, cfg.power)
+        cmap = build_coverage(sites, cfg.region, dems, pop_path, None, cfg.power)
         np.savez_compressed(cache, cov=cmap.cov, pop=cmap.pop, hamlet=cmap.hamlet,
                             site_ids=np.array(cmap.site_ids), lonlat=cmap.lonlat)
     return World(sites=sites, cmap=cmap)

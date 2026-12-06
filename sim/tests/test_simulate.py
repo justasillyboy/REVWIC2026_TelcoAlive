@@ -57,3 +57,26 @@ def test_people_dark_over_ignores_cells_never_covered():
     cmap, sites = tiny_world()
     r = simulate(cmap, sites, scen(horizon=30.0), AllOff(), P)
     assert people_dark_over(r, 24.0) == 150.0  # ô 3 (30 người) không ai phủ, không tính
+
+
+class Toggle:
+    name = "toggle"
+
+    def decide(self, state):
+        k = int(round(state.t_h / 0.25))
+        return np.full(state.soc_wh.shape, Mode.COVERAGE_ONLY if k % 2 == 0 else Mode.OFF)
+
+
+def test_simulator_enforces_minimum_on_window_for_every_policy():
+    cmap, sites = tiny_world()
+    r = simulate(cmap, sites, scen(horizon=4.0), Toggle(), P, min_on_h=1.0)
+    on = r.modes[:, 0] != Mode.OFF
+    edges = np.flatnonzero(np.diff(np.r_[0, on.astype(int), 0]))
+    runs = edges[1::2] - edges[0::2]
+    assert (runs[:-1] >= 4).all() and on[:4].all()
+
+
+def test_minimum_on_window_never_keeps_a_dead_site_on():
+    cmap, sites = tiny_world()
+    r = simulate(cmap, sites, scen(soc=3000.0, horizon=2.0), Toggle(), P, min_on_h=1.0)
+    assert r.connected_pop[1:].sum() == 0.0

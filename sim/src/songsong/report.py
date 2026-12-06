@@ -73,7 +73,8 @@ def make_figures(world: World, df: pd.DataFrame, kept: dict, out_dir: Path) -> l
     s.to_csv(csv)
     md = out / "table_round1.md"
     cols = ["people_hours", "ph_ci_low", "ph_ci_high", "ph_share_pct", "delta_vs_B2_pct",
-            "people_dark_24h", "hamlets_dark_24h", "t90_h_median"]
+            "people_dark_24h", "hamlets_dark_24h", "t90_h_median", "p5_connected_h", "switches_median",
+            "switches_max"]
     lines = ["| chính sách | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
     for name, row in s.iterrows():
         lines.append(f"| {name} | " + " | ".join(f"{row[c]:.1f}" for c in cols) + " |")

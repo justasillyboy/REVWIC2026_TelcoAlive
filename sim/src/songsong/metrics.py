@@ -35,3 +35,20 @@ def time_to_fraction(r: SimResult, frac: float = 0.9) -> float:
         return 0.0
     back = np.nonzero(share[below[0]:] >= frac)[0]
     return float(r.t_h[below[0] + back[0]]) if back.size else float("inf")
+
+
+def site_switches(r: SimResult) -> np.ndarray:
+    """Number of on<->off transitions per site over the run (start counts as off)."""
+    on = (np.asarray(r.modes) != 0).astype(int)
+    on = np.vstack([np.zeros((1, on.shape[1]), int), on])
+    return np.abs(np.diff(on, axis=0)).sum(axis=0)
+
+
+def p5_connected_hours(r: SimResult) -> float:
+    """Connected hours of the person at the 5th percentile (population-weighted, baseline cells)."""
+    base = r.baseline if r.baseline is not None else np.ones(r.pop.size, bool)
+    hours = r.cell_connected.sum(axis=0)[base] * r.dt_h
+    pop = r.pop[base]
+    order = np.argsort(hours, kind="stable")
+    cum = np.cumsum(pop[order]) / pop.sum()
+    return float(hours[order][np.searchsorted(cum, 0.05 - 1e-12)])

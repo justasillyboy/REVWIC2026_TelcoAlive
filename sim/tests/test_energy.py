@@ -25,8 +25,22 @@ def test_full_with_nr_matches_params():
     assert site_power_w(SITE_LTE_NR, Mode.FULL, P) == pytest.approx(300 + 3 * 250 + 3 * 1000)
 
 
-def test_coverage_only_is_overhead_plus_one_sector():
-    assert site_power_w(SITE_LTE_NR, Mode.COVERAGE_ONLY, P) == pytest.approx(550)
+SITE_2LTE_NR = Site("c", "Viettel", 104.3, 22.2, 30, ("LTE1800", "LTE900", "NR2600"), False, True)
+
+
+def test_coverage_only_keeps_low_band_on_every_sector():
+    # vùng phủ COVERAGE_ONLY = vùng phủ của sóng mang băng thấp trên cả 3 sector, nên điện phải tính cả 3 sector
+    assert site_power_w(SITE_LTE_NR, Mode.COVERAGE_ONLY, P) == pytest.approx(300 + 3 * 250)
+
+
+def test_single_lte_layer_site_without_nr_saves_nothing_in_coverage_only():
+    # hồi quy cho lỗi review #1: không có lớp dung lượng để tắt thì không được "tiết kiệm" gì
+    assert site_power_w(SITE_LTE, Mode.COVERAGE_ONLY, P) == site_power_w(SITE_LTE, Mode.FULL, P)
+
+
+def test_full_counts_every_lte_carrier_and_nr():
+    assert site_power_w(SITE_2LTE_NR, Mode.FULL, P) == pytest.approx(300 + 3 * 2 * 250 + 3 * 1000)
+    assert site_power_w(SITE_2LTE_NR, Mode.COVERAGE_ONLY, P) == pytest.approx(300 + 3 * 250)
 
 
 def test_lte_only_site_nr_nes_equals_full():

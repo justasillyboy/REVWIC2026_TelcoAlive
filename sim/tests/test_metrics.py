@@ -38,3 +38,20 @@ def test_time_to_fraction():
     never = np.ones((4, 1))
     never[1:] = 0
     assert time_to_fraction(fake(never, [1.0]), 0.9) == np.inf
+
+
+def test_site_switches_counts_on_off_transitions():
+    from songsong.metrics import site_switches
+    r = fake(np.ones((6, 1)), [1.0])
+    r.modes = np.array([[0, 1], [1, 1], [1, 0], [0, 0], [1, 1], [1, 1]])
+    assert site_switches(r).tolist() == [3, 3]  # cột 1: tắt(đầu)->bật->tắt->bật
+
+
+def test_p5_connected_hours_is_population_weighted():
+    from songsong.metrics import p5_connected_hours
+    conn = np.zeros((8, 2))
+    conn[:, 1] = 1  # ô 0 không bao giờ có sóng (5 người), ô 1 luôn có (95 người); dt 1 h
+    r = fake(conn, [5.0, 95.0], dt=1.0)
+    assert p5_connected_hours(r) == 0.0
+    r2 = fake(conn, [4.0, 96.0], dt=1.0)
+    assert p5_connected_hours(r2) == 8.0

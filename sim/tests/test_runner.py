@@ -26,8 +26,14 @@ def test_run_is_deterministic():
 
 
 def test_all_policies_see_the_same_scenario_per_seed():
-    df = run_experiment(tiny(), TINY_CFG, DEFAULT_POLICIES, seeds=[3])
-    assert df["baseline_pop"].nunique() == 1
+    df = run_experiment(tiny(), TINY_CFG, DEFAULT_POLICIES, seeds=[3, 4])
+    assert (df.groupby("seed")["scenario_hash"].nunique() == 1).all()
+    assert df["scenario_hash"].nunique() == 2  # seed khác thì kịch bản khác
+
+
+def test_rows_report_switching_and_p5_hours():
+    df = run_experiment(tiny(), TINY_CFG, DEFAULT_POLICIES, seeds=[1])
+    assert {"switches_median", "switches_max", "p5_connected_h"} <= set(df.columns)
 
 
 def test_summary_has_delta_vs_b2():
