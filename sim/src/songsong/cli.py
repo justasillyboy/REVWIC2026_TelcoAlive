@@ -70,6 +70,51 @@ def _cmd_sites(args) -> int:
     return 0
 
 
+def build_world(cfg, root: Path):
+    import hashlib
+    from dataclasses import astuple
+
+    from songsong.radio.coverage import CoverageMap, build_coverage
+    from songsong.runner import World
+    from songsong.types import Site
+
+    sites_csv = root / "data" / "cache" / f"sites_{cfg.region.name}.csv"
+    df = pd.read_csv(sites_csv)
+    sites = [Site(r.site_id, r.operator, float(r.lon), float(r.lat), float(r.height_m),
+                  tuple(str(r.layers).split("|")), bool(r.hardened), bool(r.synthetic)) for r in df.itertuples()]
+    key = hashlib.sha256(sites_csv.read_bytes() + repr(astuple(cfg.power)).encode()).hexdigest()[:12]
+    cache = root / "data" / "cache" / f"coverage_{cfg.region.name}_{key}.npz"
+    if cache.exists():
+        z = np.load(cache)
+        cmap = CoverageMap(z["cov"], z["pop"], z["hamlet"], list(z["site_ids"]), z["lonlat"])
+    else:
+        raw = root / "data" / "raw"
+        dems = [raw / f"{n}.tif" for n in fetch.dem_tile_names(cfg.region)]
+        cmap = build_coverage(sites, cfg.region, dems, raw / "vnm_ppp_2020_constrained.tif", None, cfg.power)
+        np.savez_compressed(cache, cov=cmap.cov, pop=cmap.pop, hamlet=cmap.hamlet,
+                            site_ids=np.array(cmap.site_ids), lonlat=cmap.lonlat)
+    return World(sites=sites, cmap=cmap)
+
+
+def _cmd_run(args) -> int:
+    import time
+
+    from songsong.report import make_figures
+    from songsong.runner import DEFAULT_POLICIES, run_experiment, summarize
+
+    cfg = load_config(Path(args.config))
+    root = _repo_root(cfg.path)
+    seeds = cfg.seeds[: args.seeds] if args.seeds else cfg.seeds
+    t0 = time.time()
+    world = build_world(cfg, root)
+    mid = seeds[len(seeds) // 2]
+    df, kept = run_experiment(world, cfg, DEFAULT_POLICIES, seeds, keep={mid})
+    make_figures(world, df, kept, Path(args.out))
+    print(summarize(df).round(1).to_string())
+    print(f"seeds={len(seeds)} sites={len(world.sites)} cells={world.cmap.pop.size} time={time.time() - t0:.1f}s")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="songsong")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -83,5 +128,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--seed", type=int, default=0)
     s.add_argument("--out")
     s.set_defaults(func=_cmd_sites)
+    r = sub.add_parser("run", help="Monte Carlo các chính sách, xuất bảng và hình")
+    r.add_argument("--config", required=True)
+    r.add_argument("--seeds", type=int, default=0, help="chỉ chạy N seed đầu (0 = tất cả)")
+    r.add_argument("--out", required=True)
+    r.set_defaults(func=_cmd_run)
     args = ap.parse_args(argv)
     return args.func(args)

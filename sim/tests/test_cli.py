@@ -24,3 +24,13 @@ def test_sites_synthetic_writes_csv(tmp_path):
     df = pd.read_csv(out)
     assert set(df["operator"]) == {"Viettel", "VNPT", "MobiFone"}
     assert df["synthetic"].all() and df["hardened"].any()
+
+
+def test_run_two_seeds_writes_table(tmp_path):
+    import pytest
+
+    root = CFG.resolve().parents[2]
+    if not (root / "data" / "cache" / "sites_baoyen.csv").exists():
+        pytest.skip("cần data/cache/sites_baoyen.csv (chạy songsong sites)")
+    assert main(["run", "--config", str(CFG), "--seeds", "2", "--out", str(tmp_path)]) == 0
+    assert "SongSong-v0" in (tmp_path / "table_round1.md").read_text(encoding="utf-8")
