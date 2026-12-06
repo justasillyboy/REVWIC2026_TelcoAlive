@@ -1,0 +1,18 @@
+# Khu vực huyện Bảo Yên cũ (Lào Cai), kịch bản mất điện kiểu bão Yagi 9/2024.
+# Huyện đã bị bãi bỏ từ 1/7/2025; dùng hộp bao (bbox) thay cho ranh giới hành chính.
+region:
+  name: baoyen
+  bbox: [104.25, 22.10, 104.65, 22.45]
+  cell_m: 100
+power_file: power.yaml
+scenario:
+  horizon_h: 72
+  dt_h: 0.25
+  # Giả định vòng 1 (thiết kế mục 7/kế hoạch Task 6); hậu cần tối ưu thật ở vòng 2.
+  restore_h_range: [24, 96]
+  gen_prob: 0.3
+  gen_h_range: [12, 60]
+  hardened_restore_factor: 0.5
+seeds:
+  start: 1
+  count: 50
