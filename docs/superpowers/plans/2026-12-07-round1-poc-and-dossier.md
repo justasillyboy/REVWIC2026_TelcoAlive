@@ -17,7 +17,7 @@
 
 **Tech Stack:** Python 3.12, uv, numpy, pandas, rasterio, pyproj, shapely, geopandas, networkx, matplotlib, pyyaml, pytest. Pi 5: Raspberry Pi OS 64-bit, `hailo-all` (HailoRT cho dòng Hailo-8), `vcgencmd`.
 
-**Spec:** `REVWIC2027/docs/2026-12-07-song-song-design.md` (bản 2). Research: `REVWIC2027/docs/research-2026-12-07.md`. Thể lệ: `REVWIC2027/docs/official/`.
+**Spec:** `REVWIC2026/docs/2026-12-07-song-song-design.md` (bản 2). Research: `REVWIC2026/docs/research-2026-12-07.md`. Thể lệ: `REVWIC2026/docs/official/`.
 
 ## Global Constraints
 
@@ -48,7 +48,7 @@
 ## Cấu trúc thư mục
 
 ```
-REVWIC2027/
+REVWIC2026/
   .gitignore                      # data/raw/, data/cache/, .venv/, *.hef, .env
   sim/
     pyproject.toml                # package songsong, script `songsong`
@@ -88,7 +88,7 @@ REVWIC2027/
 ### Task 1: Repo, môi trường, cấu hình
 
 **Files:**
-- Create: `REVWIC2027/.gitignore`, `sim/pyproject.toml`, `sim/src/songsong/__init__.py`, `sim/src/songsong/types.py`, `sim/src/songsong/config.py`, `sim/configs/baoyen_yagi.yaml`, `sim/configs/power.yaml`
+- Create: `REVWIC2026/.gitignore`, `sim/pyproject.toml`, `sim/src/songsong/__init__.py`, `sim/src/songsong/types.py`, `sim/src/songsong/config.py`, `sim/configs/baoyen_yagi.yaml`, `sim/configs/power.yaml`
 - Test: `sim/tests/test_config.py`
 
 **Interfaces:**
@@ -98,7 +98,7 @@ REVWIC2027/
   - `@dataclass(frozen=True) Region(name: str, bbox: tuple[float,float,float,float], cell_m: int)`.
   - `load_config(path: Path) -> Config` với `Config.region: Region`, `Config.power: PowerParams`, `Config.scenario: ScenarioParams`, `Config.seeds: list[int]`.
 
-- [ ] **Step 1:** `git init` trong `REVWIC2027/`. Tạo `.gitignore` như cấu trúc thư mục. `uv init --package sim`, thêm các dependency trong Tech Stack. `uv run pytest` chạy được (0 test).
+- [ ] **Step 1:** `git init` trong `REVWIC2026/`. Tạo `.gitignore` như cấu trúc thư mục. `uv init --package sim`, thêm các dependency trong Tech Stack. `uv run pytest` chạy được (0 test).
 - [ ] **Step 2: Viết test lỗi**
 
 ```python
@@ -139,7 +139,7 @@ def test_power_yaml_has_sources():
 ### Task 2: Tải dữ liệu mở và ghi MANIFEST
 
 **Files:**
-- Create: `sim/src/songsong/data/fetch.py`, `REVWIC2027/data/MANIFEST.md`
+- Create: `sim/src/songsong/data/fetch.py`, `REVWIC2026/data/MANIFEST.md`
 - Test: `sim/tests/test_fetch.py`
 
 **Interfaces:**
@@ -495,7 +495,7 @@ def test_summary_has_delta_vs_b2(tiny_cfg):
 Chạy song song với Task 2–8. Cần phần cứng.
 
 **Files:**
-- Create: `REVWIC2027/edge/pi_power_bench.py`, `REVWIC2027/edge/tests/test_pi_power_bench.py`, `REVWIC2027/edge/results/pi5-hailo8l-<date>.json`
+- Create: `REVWIC2026/edge/pi_power_bench.py`, `REVWIC2026/edge/tests/test_pi_power_bench.py`, `REVWIC2026/edge/results/pi5-hailo8l-<date>.json`
 - Tham khảo, không sửa: `UAV_Competition_NCKH/edge/src/uav_edge/hailo_compile.py` (đã hỗ trợ target `hailo8l`), `UAV_Competition_NCKH/edge/hailo/README.md`
 
 **Interfaces:**
@@ -539,7 +539,7 @@ def test_total_power_ignores_unpaired_rails():
 ### Task 10: Bằng chứng người dùng (đội thực hiện)
 
 **Files:**
-- Create: `REVWIC2027/dossier/interview_guide.md`, `REVWIC2027/dossier/evidence_log.md`
+- Create: `REVWIC2026/dossier/interview_guide.md`, `REVWIC2026/dossier/evidence_log.md`
 
 - [ ] **Step 1:** Viết `interview_guide.md`. Hai bộ câu hỏi, mỗi bộ tối đa 8 câu:
   - **Kỹ sư vận hành trạm hoặc NOC của nhà mạng:**
@@ -559,7 +559,7 @@ def test_total_power_ignores_unpaired_rails():
 ### Task 11: Thuyết minh WIC-02, đơn WIC-01, video
 
 **Files:**
-- Create: `REVWIC2027/dossier/wic02_draft.md`, `REVWIC2027/dossier/video_script.md`, `REVWIC2027/dossier/WIC-02_SongSong.docx`, `REVWIC2027/dossier/WIC-01_SongSong.docx`
+- Create: `REVWIC2026/dossier/wic02_draft.md`, `REVWIC2026/dossier/video_script.md`, `REVWIC2026/dossier/WIC-02_SongSong.docx`, `REVWIC2026/dossier/WIC-01_SongSong.docx`
 
 - [ ] **Step 1: Viết `wic02_draft.md`** theo đúng 9 mục của mẫu WIC-02. Ngân sách trang:
 

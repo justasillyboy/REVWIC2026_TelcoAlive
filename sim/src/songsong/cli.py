@@ -22,7 +22,7 @@ NR_FRACTION = {"Viettel": 0.3, "VNPT": 0.15, "MobiFone": 0.1}
 
 
 def _repo_root(cfg_path: Path) -> Path:
-    return cfg_path.resolve().parents[2]  # REVWIC2027/sim/configs/x.yaml -> REVWIC2027
+    return cfg_path.resolve().parents[2]  # REVWIC2026/sim/configs/x.yaml -> REVWIC2026
 
 
 def _cmd_fetch(args) -> int:
