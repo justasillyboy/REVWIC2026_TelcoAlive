@@ -9,6 +9,8 @@ battery_dod: 0.7
 initial_soc_range: [0.6, 1.0]
 eirp_dbm: 59
 rx_threshold_dbm: -110
+link_margin_db: 20
+hata_env: suburban
 ue_height_m: 1.5
 default_site_height_m: 30
 sources:
@@ -22,5 +24,7 @@ sources:
   initial_soc_range: "Giả định: ắc quy cũ, tình trạng không rõ"
   eirp_dbm: "Giả định macro LTE900"
   rx_threshold_dbm: "Giả định ngưỡng thu tương đương RSRP -110 dBm"
+  link_margin_db: "Giả định: fading che khuất 8 dB + suy hao thực vật 10 dB + cơ thể 2 dB; phân tích độ nhạy"
+  hata_env: "Hata hiệu chỉnh ngoại ô cho đồi núi có rừng; Hata nông thôn mở cho trung bình 15 trạm/người, phi thực tế"
   ue_height_m: "Chuẩn mô hình Hata"
   default_site_height_m: "Giả định khi OpenCelliD không có chiều cao"

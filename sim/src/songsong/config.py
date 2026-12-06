@@ -21,6 +21,8 @@ class PowerParams:
     initial_soc_range: tuple[float, float]
     eirp_dbm: float
     rx_threshold_dbm: float
+    link_margin_db: float
+    hata_env: str
     ue_height_m: float
     default_site_height_m: float
     sources: dict[str, str] = field(default_factory=dict)
