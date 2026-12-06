@@ -16,7 +16,8 @@ from songsong.runner import World, summarize  # noqa: E402
 LABELS = {"B0": "B0 mỗi trạm tự chạy tới cạn", "B1": "B1 tắt 5G tĩnh",
           "B2-site": "B2-site luân phiên bật/tắt nguyên trạm", "B2": "B2 luân phiên, tắt lớp 5G",
           "SongSong-v0": "Sóng Sống v0 (tham lam)",
-          "SongSong-v1": "Sóng Sống v1 (nhịp năng lượng + ưu tiên nơi tối lâu)"}
+          "SongSong-v1": "Sóng Sống v1 (nhịp năng lượng toàn vùng)",
+          "SongSong-v2": "Sóng Sống v2 (nhịp theo từng trạm)"}
 ATTRIB = ("Dữ liệu: WorldPop 2020, Copernicus GLO-30; vị trí trạm TỔNG HỢP "
           "(OpenCelliD, CC BY-SA 4.0, không có cell trong vùng).")
 

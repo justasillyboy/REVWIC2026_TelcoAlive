@@ -22,7 +22,7 @@ rows = []
 for label, change in cases:
     c = replace(cfg, power=replace(cfg.power, **change))
     s = summarize(run_experiment(build_world(c, root), c, DEFAULT_POLICIES, c.seeds[:n]))
-    for pol in ("B2", "SongSong-v0", "SongSong-v1"):
+    for pol in ("B2", "SongSong-v0", "SongSong-v1", "SongSong-v2"):
         rows.append({"case": label, "policy": pol, "ph_share_pct": s.loc[pol, "ph_share_pct"],
                      "delta_vs_B2_pct": s.loc[pol, "delta_vs_B2_pct"], "people_dark_24h": s.loc[pol, "people_dark_24h"],
                      "layer_gain_pct(B2 vs B2-site)": 100 * (s.loc["B2", "people_hours"] / s.loc["B2-site", "people_hours"] - 1)})
