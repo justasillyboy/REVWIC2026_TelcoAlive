@@ -1,39 +1,55 @@
 # Kết quả vòng 1: bản sao số Bảo Yên, kịch bản mất điện kiểu Yagi
 
-- Lệnh: `cd sim && uv run songsong run --config configs/baoyen_yagi.yaml --out ../results/round1`
-- Độ nhạy: `cd sim && uv run python scripts/sensitivity.py 50` → `sensitivity.md`
-- Commit mã: 8c7ed6f (+ commit chứa thư mục này). Thời gian chạy 50 seed, 7 chính sách: 40,8 s trên MacBook.
-- Vùng: bbox 104,25–104,65°E, 22,10–22,45°N; 168.095 dân (WorldPop 2020), 1.016 ô có dân.
-- **Trạm: 130 trạm TỔNG HỢP** (Viettel 60, VNPT 40, MobiFone 30). OpenCelliD không có cell nào trong vùng.
-- Chân trời 72 giờ, bước 15 phút, 50 kịch bản ngẫu nhiên (điện lưới về sau 24–96 giờ; 30% trạm có máy phát sau 12–60 giờ).
+- **Mã nguồn tạo ra các số dưới đây:** commit `0e1e733`. Chạy lại:
+  - `cd sim && uv run songsong run --config configs/baoyen_yagi.yaml --out ../results/round1`, khoảng 20 s cho 50 seed × 7 chính sách trên MacBook;
+  - `cd sim && uv run python scripts/sensitivity.py 50` → `sensitivity.md`.
+- **Vùng:** bbox 104,25–104,65°E, 22,10–22,45°N; 168.095 dân (WorldPop 2020), 1.016 ô 100 m có dân.
+- **Trạm: 130 trạm TỔNG HỢP** (Viettel 60, VNPT 40, MobiFone 30; 21 trạm có 5G). OpenCelliD không có cell nào trong vùng.
+- **Kịch bản:** 72 giờ, bước 15 phút, 50 kịch bản ngẫu nhiên. Điện lưới về sau 24–96 giờ; 30% trạm có máy phát sau 12–60 giờ.
+- **Mô hình điện:**
+  - "chỉ giữ vùng phủ" = giữ sóng mang 4G băng thấp trên cả 3 sector, tắt các lớp dung lượng (4G băng cao, 5G);
+  - đầy đủ = mọi sóng mang 4G + 5G.
+- **Ràng buộc áp cho MỌI chính sách:** trạm đã bật giữ ít nhất 1 giờ.
 
 ## Bảng chính (trung bình 50 seed)
 
-| Chính sách | % dân-giờ có liên lạc | so với B2 | người tối liên tục > 24 h | cụm dân cư tối > 24 h |
-|---|---|---|---|---|
-| B0 mỗi trạm tự chạy tới cạn | 74,0 | −15,9% | 34.342 | 21,8 |
-| B1 tắt 5G tĩnh | 81,4 | −7,6% | 24.292 | 17,0 |
-| B2-site luân phiên bật/tắt nguyên trạm | 81,9 | −7,0% | 21.289 | 14,9 |
-| B2 luân phiên, tắt lớp 5G | 88,1 | 0 | **8.191** | **6,3** |
-| Sóng Sống v0 (tham lam) | 90,8 | +3,1% | 18.067 | 13,9 |
-| Sóng Sống v1 (nhịp năng lượng toàn vùng + ưu tiên nơi tối lâu) | **91,3** | **+3,6%** | 8.143 | 6,0 |
-| Sóng Sống v2 (nhịp theo từng trạm + ưu tiên nơi tối lâu) | 86,8 | −1,4% | **0** | **0** |
+| Chính sách | % dân-giờ có liên lạc | so với B2 | người tối liên tục > 24 h | cụm dân cư tối > 24 h | giờ có sóng, người ở phân vị 5% | bật/tắt tối đa mỗi trạm |
+|---|---|---|---|---|---|---|
+| B0 mỗi trạm tự chạy tới cạn | 70,7 | −14,0% | 41.115 | 24,3 | 27,7 | 3 |
+| B1 chỉ giữ vùng phủ, tĩnh | 74,1 | −9,9% | 34.209 | 21,7 | 29,8 | 3 |
+| B2-site luân phiên bật/tắt nguyên trạm | 75,5 | −8,2% | 24.252 | 16,3 | 28,4 | 3 |
+| B2 luân phiên, chỉ giữ vùng phủ | 82,3 | 0 | 21.012 | 14,4 | 31,0 | 5 |
+| Sóng Sống v0 (tham lam) | 79,1 | −3,9% | 28.792 | 19,6 | 30,6 | 15 |
+| **Sóng Sống v1** (nhịp năng lượng toàn vùng + ưu tiên nơi tối lâu) | **84,8** | **+3,1%** | 10.059 | 7,2 | **31,9** | 15 |
+| **Sóng Sống v2** (nhịp theo từng trạm + ưu tiên nơi tối lâu) | 79,5 | −3,4% | **816** | **0,4** | 31,2 | 15 |
 
-CI 95% dân-giờ: B2 9,79–9,87 triệu; v0 10,09–10,18; v1 10,14–10,22; v2 9,66–9,72 triệu.
-Thời gian trung vị để quay lại 90% dân có sóng: B2 30,9 h; v1 7,0 h; v2 27,8 h.
+CI 95% dân-giờ (bootstrap theo từng chính sách, chưa ghép cặp): B2 9,12–9,24 triệu; v1 9,42–9,52 triệu; v2 8,83–8,92 triệu.
+
+## Độ nhạy (8 trường hợp, `sensitivity.md`)
+
+- **v1 so với B2:**
+  - dân-giờ **cao hơn ở 8/8** trường hợp (+1,8% đến +7,0%);
+  - người tối > 24 h **thấp hơn ở 7/8**; ngoại lệ là ắc quy 19,2 kWh: 13.557 so với 7.490.
+- **v2 so với B2:**
+  - người tối > 24 h **thấp nhất ở 8/8** (0 đến 20.086, so với 7.490 đến 24.695 của B2);
+  - đổi lại dân-giờ thấp hơn 1,0% đến 3,4%.
+- **Tắt lớp dung lượng (B2 so với B2-site):** +5,0% đến +9,3% dân-giờ. Khi **mọi trạm đều có 5G**, mức này là **+18,0%**, so với +8,9% khi 21/130 trạm có 5G. Phần đóng góp riêng của 5G tăng theo độ phủ 5G.
 
 ## Đọc kết quả một cách trung thực
 
-1. **Phối hợp luân phiên có giá trị lớn.** B0 (thực tế khi không phối hợp) chỉ giữ được 74% dân-giờ; luân phiên giữ được 88%.
-2. **Điều khiển theo lớp 5G có giá trị rõ.** Luân phiên chỉ tắt lớp 5G (B2) hơn bật tắt nguyên trạm (B2-site) 7,5% dân-giờ, và giảm người mất liên lạc quá 24 giờ từ 21.289 xuống 8.191. Kết luận giữ nguyên ở mọi trường hợp độ nhạy (+2,7% đến +11,3%).
-3. **Sóng Sống v0 hơn B2 về dân-giờ nhưng thua rõ về người mất liên lạc kéo dài** (18.067 so với 8.191). Nguyên nhân: thuật toán tham lam tối ưu từng thời điểm, đốt ắc quy sớm, rồi bỏ tối nhiều nơi về sau. B2 bật một nhà mạng mỗi lúc nên tự trải năng lượng theo thời gian. Kết luận này giữ nguyên ở mọi trường hợp độ nhạy. **v0 chưa đạt mục tiêu của thiết kế**, vì thiết kế đặt cả hai chỉ số làm chỉ số chính.
-4. Giả thuyết ghi trước khi chạy: thêm (a) nhịp tiêu năng lượng theo thời gian điện dự kiến trở lại (60 h, trung bình giả định kịch bản, không dò) và (b) ưu tiên nơi đã tối lâu nhất, thì giữ được lợi thế dân-giờ mà không làm tăng người mất liên lạc kéo dài.
-   - **v1** (nhịp trên tổng năng lượng cả vùng) xác nhận giả thuyết ở kịch bản gốc: +3,6% dân-giờ, tối >24 h ngang B2. Nhưng độ nhạy cho thấy khi năng lượng dư (ắc quy 19,2 kWh, Hata mở), v1 vẫn để trạm duy nhất phủ một thôn chạy liên tục tới cạn, nên thôn đó tối một mạch dài.
-   - **v2** (nhịp theo từng trạm, ghi thiết kế trước khi chạy; vòng lặp cuối cùng theo quyết định ghi trong sổ): **0 người tối liên tục >24 h ở cả 7 trường hợp độ nhạy**, đổi lại −0,5% đến −2,9% dân-giờ (+2,2% khi ắc quy 19,2 kWh).
-5. **Kết luận vòng 1:** có một đường đánh đổi ổn định giữa *tổng dân-giờ* (v1) và *không ai bị cô lập quá 24 giờ* (v2). Luân phiên bằng tay (B2) nằm dưới cả hai ở chỉ số mà mỗi bên ưu tiên. v2 đạt điều đó bằng cách cho mỗi thôn những **khung giờ có sóng** thay vì sóng liên tục rồi tắt hẳn, nên bảng điều hành cho xã (K4) phải công bố lịch có sóng.
-6. Đã thử ba phiên bản và công bố cả ba. Không phiên bản nào được dò tham số theo kết quả.
+1. **Phối hợp luân phiên có giá trị lớn.** Không phối hợp (B0) giữ 70,7% dân-giờ; luân phiên bằng tay giữ 82,3%.
+2. **Tắt lớp dung lượng là đòn bẩy rõ** (+8,9%). Phần do 5G nhân đôi khi mọi trạm có 5G (+18,0%), vì một trạm 5G tiêu thụ 2,5–3,5 lần trạm 4G. Ở vùng núi hiện ít trạm 5G, nên phần lớn lợi ích hôm nay đến từ 4G băng cao. Phần 5G sẽ lớn dần khi 5G phủ rộng.
+3. **Thuật toán tham lam (v0) thua luân phiên bằng tay.** Nó tối ưu từng thời điểm và đốt ắc quy sớm. Đây là lý do có v1 và v2. Thiết kế của hai phiên bản này được ghi trước khi chạy và không dò tham số.
+4. **Có một đường đánh đổi ổn định:**
+   - v1 cho nhiều dân-giờ nhất và giảm khoảng một nửa số người bị cô lập so với luân phiên bằng tay;
+   - v2 cho ít người bị cô lập nhất, đổi lại khoảng 3% dân-giờ.
+   - Người điều hành chọn mục tiêu.
+5. **Đã sửa sau review độc lập** (commit `0e1e733`). Bản trước tính điện chế độ "chỉ giữ vùng phủ" như 1 sector trong khi vùng phủ là 3 sector. Lỗi này thổi phồng con số "điều khiển lớp 5G +7,5%" và cho v2 "0 người cô lập" nhờ bật tắt không giới hạn (tới 88 lần trong 72 giờ). Các số cũ không còn dùng.
 
 ## Giới hạn
 
-- Vị trí trạm, lớp 5G và trạm kiên cố là tổng hợp. Công suất trạm, ắc quy và link budget là giả định, có nguồn hoặc ghi rõ trong `sim/configs/power.yaml`.
-- Trạm có điện không nạp lại ắc quy trong 72 giờ; không có nhu cầu dung lượng (chỉ xét có hay không có sóng); máy phát đến ngẫu nhiên, chưa tối ưu hậu cần.
+- Vị trí trạm, lớp 5G và trạm kiên cố là tổng hợp, chỉ một bố trí (seed 0). CI chỉ phản ánh độ ngẫu nhiên của kịch bản.
+- Công suất, ắc quy và link budget là giả định có nguồn hoặc ghi rõ trong `sim/configs/power.yaml`.
+- Trạm có điện không nạp lại ắc quy trong 72 giờ; chỉ xét có hay không có sóng, chưa xét dung lượng.
+- Máy phát đến ngẫu nhiên, chưa tối ưu hậu cần.
+- Chi phí năng lượng của mỗi lần bật trạm chưa mô hình hóa, chỉ có ràng buộc giữ ít nhất 1 giờ.
