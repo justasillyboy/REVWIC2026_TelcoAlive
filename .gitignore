@@ -1,0 +1,8 @@
+data/raw/
+data/cache/
+.venv/
+*.hef
+.env
+__pycache__/
+.superpowers/
+results/**/*.npz

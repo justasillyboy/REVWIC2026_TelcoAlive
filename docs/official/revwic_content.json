@@ -1,0 +1,916 @@
+{
+    "meta": {
+        "title": "REV WIC 2026 · Thách thức đổi mới sáng tạo ứng dụng công nghệ vô tuyến",
+        "description": "Cuộc thi Thách thức đổi mới sáng tạo ứng dụng công nghệ vô tuyến (Wireless Innovation Challenge) năm 2026, chủ đề Đổi mới sáng tạo trong ứng dụng công nghệ 5G, do Hội Vô tuyến - Điện tử Việt Nam tổ chức.",
+        "keywords": "cuộc thi 5G, REV WIC, WIC 2026, Wireless Innovation Challenge, đổi mới sáng tạo, công nghệ vô tuyến, cuộc thi sinh viên, ứng dụng 5G, Hội Vô tuyến - Điện tử Việt Nam",
+        "site_url": "https://revwic.vn/",
+        "og_image": "assets/brand/og-image.jpg",
+        "google_site_verification": "",
+        "ga_id": ""
+    },
+    "about": {
+        "eyebrow": "Giới thiệu",
+        "title": "Cuộc thi REV WIC là gì?",
+        "paragraphs": [
+            "Công nghệ vô tuyến đang trở thành hạ tầng thiết yếu của chuyển đổi số, kết nối con người, thiết bị, các hệ thống sản xuất, giao thông, logistics, đô thị và dịch vụ cộng đồng, dịch vụ công. Hội Vô tuyến - Điện tử Việt Nam (REV), với sự bảo trợ chuyên môn của Bộ Khoa học và Công nghệ và Cục Tần số vô tuyến điện, tổ chức Cuộc thi “Thách thức đổi mới sáng tạo ứng dụng công nghệ vô tuyến” (Wireless Innovation Challenge, viết tắt là WIC) theo định hướng thường niên, với chủ đề thay đổi theo từng năm như 5G, 6G, UAV kết nối và thông tin vệ tinh.",
+            "Cuộc thi chú trọng hiệu quả giải quyết vấn đề thực tiễn tại Việt Nam, khả năng triển khai, trách nhiệm xã hội và sự đóng góp thực chất của đội thi, thay vì chỉ đánh giá việc sử dụng một công nghệ mới."
+        ],
+        "fields_title": "Lĩnh vực ứng dụng",
+        "fields": [
+            {
+                "icon": "factory",
+                "title": "Sản xuất thông minh, khu công nghiệp",
+                "desc": "Tự động hóa, thiết bị tự hành, an toàn lao động, bảo trì, vận hành và năng lượng."
+            },
+            {
+                "icon": "truck",
+                "title": "Cảng, logistics, chuỗi cung ứng",
+                "desc": "Theo dõi hàng hóa, thiết bị di động, kiểm tra, điều phối và chuỗi lạnh."
+            },
+            {
+                "icon": "city",
+                "title": "Đô thị và giao thông thông minh",
+                "desc": "Cảnh báo, phương tiện kết nối, giám sát hạ tầng, ứng phó sự cố."
+            },
+            {
+                "icon": "leaf",
+                "title": "Nông thôn thông minh, hòa nhập số",
+                "desc": "Giáo dục, y tế, nông nghiệp, cảnh báo sớm và ứng phó thiên tai, cứu hộ cứu nạn, tiếp cận dịch vụ số."
+            },
+            {
+                "icon": "shield",
+                "title": "Lĩnh vực khác",
+                "desc": "Y tế, môi trường, năng lượng, dịch vụ công, an ninh mạng và hướng phù hợp khác."
+            }
+        ],
+        "cards": [
+            {
+                "title": "Đối tượng tham gia",
+                "desc": "Sinh viên đang theo học tại các trường đại học, cao đẳng trên toàn quốc, dự thi theo đội từ 02 đến 05 sinh viên, khuyến khích có cố vấn học thuật là giảng viên hướng dẫn đến từ đơn vị đào tạo. Sinh viên là đội trưởng của 01 đội chỉ được tham gia với tư cách thành viên của một đội khác; mỗi đội chỉ được đăng ký 01 ý tưởng sản phẩm dự thi."
+            },
+            {
+                "title": "Mục tiêu",
+                "desc": "Phát hiện các ý tưởng, giải pháp và sản phẩm ứng dụng công nghệ vô tuyến có giá trị thực tiễn, phát triển nguồn nhân lực công nghệ số chất lượng cao, kết nối hệ sinh thái đào tạo, nghiên cứu, doanh nghiệp, quản lý nhà nước và lan tỏa nhận thức về vai trò của công nghệ vô tuyến trong thúc đẩy chuyển đổi số, phát triển kinh tế - xã hội."
+            }
+        ],
+        "image": "",
+        "image_caption": "Ý tưởng 5G từ những bài toán thực tiễn của Việt Nam"
+    },
+    "documents": [
+        {
+            "name": "Quyết định tổ chức Cuộc thi",
+            "desc": "Quyết định số 61/QĐ-REV ngày 23/11/2026 của Chủ tịch Hội Vô tuyến - Điện tử Việt Nam, kèm Đề án tổ chức Cuộc thi WIC-2026",
+            "type": "PDF",
+            "link": "",
+            "files": [
+                {
+                    "name": "61 QD REV to chuc WIC 2026",
+                    "link": "assets/docs/61-QD-REV-to-chuc-WIC-2026.pdf",
+                    "size": 3311440
+                }
+            ]
+        },
+        {
+            "name": "Thể lệ Cuộc thi WIC-2026",
+            "desc": "Đối tượng, cấu trúc ba vòng thi, hồ sơ, tiêu chí chấm điểm",
+            "type": "PDF",
+            "link": "",
+            "files": [
+                {
+                    "name": "Đề án   WIC 2026",
+                    "link": "uploads/docs/202612-21067c58-de-an-wic-2026.pdf",
+                    "size": 7675051
+                }
+            ]
+        },
+        {
+            "name": "Biểu mẫu hồ sơ dự thi",
+            "desc": "Mẫu đăng ký và thuyết minh ý tưởng tối đa 05 trang",
+            "type": "DOCX",
+            "link": "",
+            "files": [
+                {
+                    "name": "WIC 01 Don dang ky Ten doi",
+                    "link": "uploads/docs/202612-c6b5253e-wic-01-don-dang-ky-ten-doi.docx",
+                    "size": 24229
+                },
+                {
+                    "name": "WIC 02 De xuat y tuong vong 1 Ten doi",
+                    "link": "uploads/docs/202612-5ea85681-wic-02-de-xuat-y-tuong-vong-1-ten-doi.docx",
+                    "size": 22456
+                },
+                {
+                    "name": "WIC 03 Bao cao ban ket Ten doi",
+                    "link": "uploads/docs/202612-79e84ba4-wic-03-bao-cao-ban-ket-ten-doi.docx",
+                    "size": 23506
+                },
+                {
+                    "name": "WIC 04 Bao cao chung ket Ten doi",
+                    "link": "uploads/docs/202612-8c048561-wic-04-bao-cao-chung-ket-ten-doi.docx",
+                    "size": 23759
+                }
+            ]
+        }
+    ],
+    "footer": {
+        "about": "Thách thức đổi mới sáng tạo ứng dụng công nghệ vô tuyến, cuộc thi thường niên do Hội Vô tuyến - Điện tử Việt Nam tổ chức.",
+        "copyright": "© 2026 Hội Vô tuyến - Điện tử Việt Nam · revwic.vn"
+    },
+    "gallery": {
+        "eyebrow": "Thư viện",
+        "title": "Thư viện ảnh và video",
+        "intro": "Hình ảnh, video các hoạt động của Cuộc thi REV WIC: lễ phát động, webinar, các vòng thi và lễ trao giải.",
+        "page_size": 8,
+        "items": [
+            {
+                "kind": "anh",
+                "title": "Lễ phát động",
+                "image": "uploads/media/202612-8cd3ceb21eb6e965.jpg",
+                "youtube": "",
+                "date": "2026-12-03"
+            }
+        ]
+    },
+    "hero": {
+        "eyebrow": "Thách thức đổi mới sáng tạo ứng dụng công nghệ vô tuyến",
+        "badge": "2026 · 5G",
+        "title": "Đổi mới sáng tạo trong ứng dụng công nghệ 5G",
+        "desc": "Sân chơi đổi mới sáng tạo thường niên dành cho sinh viên các trường đại học, cao đẳng trên toàn quốc: phát hiện vấn đề, xây dựng ý tưởng, kiểm chứng giả định, thiết kế nguyên mẫu và trình bày giải pháp 5G trước các chuyên gia, doanh nghiệp.",
+        "cta_primary": "Đăng Ký Tham Gia",
+        "cta_secondary": "Tìm hiểu cuộc thi",
+        "stats": [
+            {
+                "value": "05/12/2026",
+                "label": "Lễ phát động"
+            },
+            {
+                "value": "01/12 – 31/12/2026",
+                "label": "Nhận hồ sơ sơ loại"
+            },
+            {
+                "value": "27/03/2027",
+                "label": "Chung kết tại Hà Nội (dự kiến)"
+            },
+            {
+                "value": "02 – 05",
+                "label": "Sinh viên mỗi đội"
+            }
+        ]
+    },
+    "news": {
+        "eyebrow": "Thông tin báo chí",
+        "title": "Tin tức và báo chí",
+        "intro": "Thông báo của Ban Tổ chức và các bài viết của báo chí về Cuộc thi, cập nhật thường xuyên.",
+        "page_size": 6,
+        "items": [
+            {
+                "date": "2026-11-23",
+                "type": "thong-bao",
+                "category": "Thông báo của Ban Tổ chức",
+                "title": "Phát động Cuộc thi REV WIC 2026 ngày 05/12/2026",
+                "summary": "Lễ phát động Cuộc thi “Thách thức đổi mới sáng tạo ứng dụng công nghệ vô tuyến” năm 2026, chủ đề “Đổi mới sáng tạo trong ứng dụng công nghệ 5G”, diễn ra ngày 05/12/2026 tại Tòa nhà Cục Tần số vô tuyến điện, số 115 Trần Duy Hưng, phường Yên Hòa, Hà Nội.",
+                "source": "Ban Tổ chức",
+                "link": "/bai-viet/phat-dong-cuoc-thi-rev-wic-2026-ngay-05-12-2026",
+                "image": "",
+                "featured": 0
+            },
+            {
+                "date": "2026-11-23",
+                "type": "thong-bao",
+                "category": "Thông báo của Ban Tổ chức",
+                "title": "Nhận hồ sơ vòng sơ loại từ 01/12 đến 31/12/2026",
+                "summary": "Các đội đăng ký và nộp hồ sơ trực tuyến tại www.revwic.vn. Hội đồng giám khảo đánh giá từ 04/01 đến 10/01/2027, dự kiến công bố ngày 11/01/2027 và chọn 20 đội có ý tưởng xuất sắc nhất vào vòng bán kết.",
+                "source": "Ban Tổ chức",
+                "link": "#dang-ky",
+                "image": "",
+                "featured": 0
+            },
+            {
+                "date": "2026-11-23",
+                "type": "thong-bao",
+                "category": "Thông báo của Ban Tổ chức",
+                "title": "WIC trở thành cuộc thi thường niên từ năm 2026",
+                "summary": "Theo Quyết định số 61/QĐ-REV ngày 23/11/2026, Hội Vô tuyến - Điện tử Việt Nam tổ chức thường niên Cuộc thi WIC từ năm 2026, mỗi năm lựa chọn một chủ đề công nghệ vô tuyến trọng tâm.",
+                "source": "Ban Tổ chức",
+                "link": "/bai-viet/wic-tro-thanh-cuoc-thi-thuong-nien-tu-nam-2026",
+                "image": "",
+                "featured": 0
+            }
+        ],
+        "categories": [
+            {
+                "slug": "thong-bao",
+                "name": "Thông báo của Ban Tổ chức"
+            }
+        ],
+        "more_url": "/tin-tuc"
+    },
+    "partners": {
+        "eyebrow": "Đơn vị đồng hành",
+        "title": "Bảo trợ, tổ chức và tài trợ",
+        "patrons_title": "Đơn vị bảo trợ",
+        "patrons": [
+            {
+                "name": "Bộ Khoa học và Công nghệ",
+                "logo": "assets/logos/bo-khcn.png",
+                "link": ""
+            }
+        ],
+        "tech_title": "Bảo trợ kỹ thuật",
+        "tech_patrons": [
+            {
+                "name": "Cục Tần số vô tuyến điện",
+                "logo": "assets/logos/cuc-tan-so.png",
+                "link": ""
+            }
+        ],
+        "organizers_title": "Đơn vị tổ chức",
+        "organizers": [
+            {
+                "name": "Hội Vô tuyến - Điện tử Việt Nam",
+                "logo": "assets/logos/rev.png",
+                "link": ""
+            }
+        ],
+        "sponsors_title": "Đơn vị tài trợ",
+        "sponsors": [
+            {
+                "name": "Huawei",
+                "tier": "vang",
+                "logo": "assets/logos/huawei.png",
+                "link": ""
+            },
+            {
+                "name": "Viettel",
+                "tier": "vang",
+                "logo": "assets/logos/viettel.svg",
+                "link": ""
+            },
+            {
+                "name": "MobiFone",
+                "tier": "dong",
+                "logo": "assets/logos/mobifone.svg",
+                "link": ""
+            },
+            {
+                "name": "VNPT",
+                "tier": "dong",
+                "logo": "assets/logos/vnpt.png",
+                "link": ""
+            },
+            {
+                "name": "Nokia",
+                "tier": "dong",
+                "logo": "assets/logos/nokia.png",
+                "link": ""
+            }
+        ]
+    },
+    "prizes": {
+        "eyebrow": "Giải thưởng",
+        "title": "Cơ cấu giải thưởng",
+        "intro": "Cơ cấu giải thưởng định hướng kết hợp giấy chứng nhận, kinh phí hoặc hiện vật, hoạt động cố vấn và cơ hội học tập hoặc kết nối chuyên gia.",
+        "items": [
+            {
+                "qty": "01",
+                "name": "Giải Nhất",
+                "desc": "Đội xuất sắc nhất",
+                "value": "20 triệu đồng + giấy chứng nhận + quà của nhà tài trợ"
+            },
+            {
+                "qty": "02",
+                "name": "Giải Nhì",
+                "desc": "Xếp hạng 2 và 3",
+                "value": "10 triệu đồng + giấy chứng nhận + quà của nhà tài trợ"
+            },
+            {
+                "qty": "03",
+                "name": "Giải Ba",
+                "desc": "Xếp hạng 4 đến 6",
+                "value": "6 triệu đồng + giấy chứng nhận + quà của nhà tài trợ"
+            },
+            {
+                "qty": "04",
+                "name": "Giải Khuyến khích",
+                "desc": "Xếp hạng 7 đến 10",
+                "value": "3 triệu đồng + giấy chứng nhận + quà của nhà tài trợ"
+            },
+            {
+                "qty": "05",
+                "name": "Giải phụ",
+                "desc": "Do Hội đồng và khán giả bình chọn",
+                "value": "1 triệu đồng + giấy chứng nhận + quà của nhà tài trợ"
+            }
+        ],
+        "note": "Giải phụ gồm sáng tạo nhất, ứng dụng tiềm năng nhất, được yêu thích nhất, Demo/PoC xuất sắc nhất, vì cộng đồng, địa phương. Mọi giải thưởng, cơ hội thực tập, hỗ trợ công nghệ hoặc thí điểm chỉ được công bố chính thức sau khi có xác nhận bằng văn bản từ nhà tài trợ và đơn vị liên quan. Ban Tổ chức ưu tiên truyền thông, giới thiệu sinh viên tiêu biểu tới doanh nghiệp tài trợ, phòng thí nghiệm, trung tâm đổi mới sáng tạo hoặc chương trình thực tập, tuyển dụng khi có sự đồng ý của thí sinh."
+    },
+    "quiz": {
+        "eyebrow": "Đố vui",
+        "title": "Đố vui REV WIC 2026",
+        "intro": "Thử sức với các câu hỏi về thể lệ cuộc thi và kiến thức nền tảng 5G. Trả lời càng nhanh, điểm càng cao",
+        "button": "Chơi ngay",
+        "items": [
+            {
+                "q": "WIC là viết tắt của tên cuộc thi nào?",
+                "a": [
+                    "Wireless Internet Challenge",
+                    "Wi-Fi Innovation Contest",
+                    "World Innovation Cup",
+                    "Wireless Innovation Challenge"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Chủ đề của Cuộc thi WIC-2026 là gì?",
+                "a": [
+                    "Đổi mới sáng tạo trong ứng dụng công nghệ 5G",
+                    "Ứng dụng 6G và vệ tinh",
+                    "Trí tuệ nhân tạo cho IoT",
+                    "Thiết kế vi mạch"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Đơn vị nào tổ chức Cuộc thi WIC-2026?",
+                "a": [
+                    "Hội Vô tuyến - Điện tử Việt Nam (REV)",
+                    "Liên minh Viễn thông Quốc tế (ITU)",
+                    "Cục Tần số vô tuyến điện",
+                    "Bộ Khoa học và Công nghệ"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Hai đơn vị bảo trợ chuyên môn của WIC-2026 là?",
+                "a": [
+                    "Bộ KHCN và Cục Tần số vô tuyến điện",
+                    "Bộ GD&ĐT và Bộ KHCN",
+                    "Viettel và VNPT",
+                    "ITU và 3GPP"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Mỗi đội dự thi WIC-2026 gồm bao nhiêu sinh viên?",
+                "a": [
+                    "01 đến 03",
+                    "02 đến 05",
+                    "03 đến 06",
+                    "05 đến 10"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Thời gian nhận hồ sơ vòng sơ loại là khi nào?",
+                "a": [
+                    "01/11 – 30/11/2026",
+                    "05/12 – 31/12/2026",
+                    "01/12 – 31/12/2026",
+                    "01/01 – 31/01/2027"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Lễ phát động Cuộc thi WIC-2026 diễn ra ngày nào?",
+                "a": [
+                    "01/12/2026",
+                    "05/12/2026",
+                    "31/12/2026",
+                    "11/01/2027"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Bản thuyết minh ý tưởng dự thi dài tối đa bao nhiêu trang?",
+                "a": [
+                    "03 trang",
+                    "05 trang",
+                    "10 trang",
+                    "15 trang"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Bao nhiêu đội được chọn vào vòng bán kết?",
+                "a": [
+                    "10 đội",
+                    "15 đội",
+                    "20 đội",
+                    "30 đội"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Bao nhiêu đội được vào vòng chung kết?",
+                "a": [
+                    "05 đội",
+                    "10 đội",
+                    "15 đội",
+                    "20 đội"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Ở vòng chung kết, mỗi đội có thời gian trình bày như thế nào?",
+                "a": [
+                    "20 phút trình bày và hỏi đáp",
+                    "15 phút trình bày, không hỏi đáp",
+                    "05 phút trình bày, 10 phút hỏi đáp",
+                    "10 phút trình bày/demo và 05 phút hỏi đáp"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Vòng chung kết WIC-2026 dự kiến diễn ra ngày nào?",
+                "a": [
+                    "27/02/2027",
+                    "03/03/2027",
+                    "27/03/2027",
+                    "30/4/2027"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Ở vòng chung kết, tiêu chí nào có số điểm cao nhất?",
+                "a": [
+                    "Demo/PoC: mô phỏng, thử nghiệm hoặc nguyên mẫu",
+                    "Đạo đức, an toàn và AI có trách nhiệm",
+                    "Hiểu vấn đề thực tiễn Việt Nam",
+                    "Tính sáng tạo và nguyên bản"
+                ],
+                "time": 30
+            },
+            {
+                "q": "Demo/PoC có bắt buộc ở vòng sơ loại không?",
+                "a": [
+                    "Có, bắt buộc",
+                    "Không bắt buộc",
+                    "",
+                    ""
+                ],
+                "time": 10
+            },
+            {
+                "q": "Theo đề án, mỗi giải pháp nên được tối thiểu bao nhiêu giám khảo đánh giá độc lập?",
+                "a": [
+                    "01",
+                    "02",
+                    "03",
+                    "05"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Đội thi có được dùng công cụ AI không?",
+                "a": [
+                    "Được dùng, nhưng phải khai báo và giải thích được sản phẩm",
+                    "Không được dùng",
+                    "Được dùng tự do, không cần khai báo",
+                    "Chỉ được dùng ở vòng chung kết"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Quyền sở hữu trí tuệ giải pháp của đội tự động chuyển cho nhà tài trợ. Đúng hay sai?",
+                "a": [
+                    "Đúng",
+                    "Sai",
+                    "",
+                    ""
+                ],
+                "time": 10
+            },
+            {
+                "q": "Chung kết WIC-2026 được tổ chức ở đâu?",
+                "a": [
+                    "Đại học Bách khoa Hà Nội",
+                    "Trung tâm Hội nghị Quốc gia",
+                    "Trực tuyến",
+                    "Tòa nhà Cục Tần số vô tuyến điện, 115 Trần Duy Hưng"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Trong 5G, eMBB là kịch bản sử dụng nào?",
+                "a": [
+                    "Mạng riêng ảo",
+                    "Kết nối số lượng lớn thiết bị",
+                    "Băng thông di động nâng cao",
+                    "Truyền thông độ trễ thấp, tin cậy cao"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Kịch bản URLLC của 5G đặc trưng bởi điều gì?",
+                "a": [
+                    "Kết nối mật độ thiết bị lớn",
+                    "Tốc độ tải xuống rất cao",
+                    "Tiết kiệm phổ tần",
+                    "Độ trễ thấp, độ tin cậy cao"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Kịch bản 5G nào phục vụ kết nối số lượng rất lớn thiết bị IoT?",
+                "a": [
+                    "URLLC",
+                    "mMTC",
+                    "eMBB",
+                    "FWA"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Tổ chức nào định nghĩa hệ thống 5G từ Release 15?",
+                "a": [
+                    "IEEE",
+                    "ITU",
+                    "GSMA",
+                    "3GPP"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Liên minh Viễn thông Quốc tế (ITU) gọi 5G bằng tên nào?",
+                "a": [
+                    "IMT-2000",
+                    "IMT-Advanced",
+                    "IMT-2020",
+                    "IMT-2030"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Giải pháp dự thi có được mặc định network slicing luôn sẵn có trên mạng công cộng?",
+                "a": [
+                    "Có, luôn sẵn có",
+                    "Không, phải lý giải và có phương án dự phòng",
+                    "",
+                    ""
+                ],
+                "time": 20
+            },
+            {
+                "q": "Demo/PoC có phát sóng vô tuyến cần lưu ý điều gì?",
+                "a": [
+                    "Không cần lưu ý gì",
+                    "Chỉ dùng băng tần 5 GHz",
+                    "Dùng tần số tùy ý",
+                    "Dùng tần số, thiết bị phù hợp quy định, liên hệ Cục Tần số"
+                ],
+                "time": 20
+            },
+            {
+                "q": "Cơ cấu giải thưởng chính của WIC-2026 có bao nhiêu giải Nhất?",
+                "a": [
+                    "01",
+                    "02",
+                    "03",
+                    "05"
+                ],
+                "time": 20
+            }
+        ]
+    },
+    "register": {
+        "eyebrow": "Thể lệ và đăng ký",
+        "title": "Cùng tìm hiểu thể lệ và đăng ký tham gia Cuộc thi WIC",
+        "intro": "Tài liệu chính thức của Ban Tổ chức. Đọc kỹ thể lệ, chuẩn bị hồ sơ theo mẫu rồi đăng ký tham gia.",
+        "box_title": "Đăng ký dự thi REV WIC 2026",
+        "box_desc": "Thời gian nhận hồ sơ vòng sơ loại: từ ngày 01/12/2026 đến ngày 31/12/2026. Các đội đăng ký và nộp hồ sơ trực tuyến tại www.revwic.vn.",
+        "button": "Đăng Ký Tham Gia",
+        "form_url": "https://forms.gle/MxhBu2SNSpMc9Pz46",
+        "deadline": "2026-12-31",
+        "steps": [
+            "Đăng ký đội từ 02 đến 05 sinh viên",
+            "Chuẩn bị thuyết minh ý tưởng tối đa 05 trang",
+            "Nộp hồ sơ trực tuyến đến hết ngày 31/12/2026"
+        ]
+    },
+    "support": {
+        "eyebrow": "Hỗ trợ",
+        "title": "Đồng hành cùng các đội thi",
+        "cards": [
+            {
+                "icon": "monitor",
+                "title": "Webinar định hướng",
+                "desc": "“5G là gì”, “5G giải quyết được vấn đề gì?”, “5G đã thay đổi sản xuất, y tế, giáo dục, nông nghiệp, giao thông như thế nào?”, hướng dẫn xác định vấn đề và xây dựng ý tưởng."
+            },
+            {
+                "icon": "mentor",
+                "title": "Cố vấn chuyên môn",
+                "desc": "Ban chuyên môn/kỹ thuật tư vấn năng lực 5G, lựa chọn kiến trúc kết nối, kiểm chứng bài toán thực tế, mô phỏng và xây dựng Demo/PoC."
+            },
+            {
+                "icon": "shield",
+                "title": "Sở hữu trí tuệ, dữ liệu",
+                "desc": "Hướng dẫn quyền sở hữu trí tuệ, bảo vệ dữ liệu, sử dụng AI có trách nhiệm, thuyết trình và phản biện kỹ thuật."
+            },
+            {
+                "icon": "chat",
+                "title": "Kết nối doanh nghiệp",
+                "desc": "Hỏi đáp trực tiếp với chuyên gia, giảng viên, đại diện doanh nghiệp đồng hành; giới thiệu cơ hội học tập, nghiên cứu, thực tập, khởi nghiệp."
+            }
+        ],
+        "faq": [
+            {
+                "q": "Hồ sơ dự thi gồm những gì?",
+                "a": "Bản thuyết minh ý tưởng tối đa 05 trang (Word/PDF), không bắt buộc có sản phẩm hoàn chỉnh khi đăng ký; không yêu cầu dữ liệu người dùng hoặc dữ liệu vận hành thực tế, đội có thể dùng dữ liệu công khai, dữ liệu tổng hợp hoặc dữ liệu mẫu và ghi rõ loại dữ liệu. Hồ sơ tối thiểu gồm:\n1. Trang bìa: tên đội, trường tham gia, thành viên, nhóm chủ đề đã chọn, 5 từ khóa và giá trị đề xuất trong một câu.\n2. Vấn đề và người dùng.\n3. Khoảng trống hiện tại.\n4. Giải pháp và kiến trúc.\n5. Vai trò của 5G/kết nối, cân nhắc 4G/Wi-Fi/NB-IoT.\n6. Tác động và tính khả thi.\n7. Bước tiếp theo: nội dung sẽ kiểm chứng trong 30–90 ngày tiếp theo và loại hỗ trợ cần có.\nBổ sung (có thể là tệp đính kèm): video demo 2–3 phút, Demo/PoC (không bắt buộc), đội và tuyên bố trách nhiệm, tuyên bố về đạo đức và quyền."
+            },
+            {
+                "q": "Yêu cầu hợp lệ và nguyên tắc pháp lý",
+                "a": "• Giải pháp có tính nguyên bản, thể hiện đóng góp thực chất của thành viên; khai báo thành phần và nguồn dữ liệu của bên thứ ba.\n• Tôn trọng sở hữu trí tuệ, an toàn thông tin, quyền riêng tư và nghĩa vụ xin phép khi sử dụng dữ liệu, thiết bị hoặc hình ảnh.\n• Có thể dùng AI hỗ trợ nghiên cứu, viết, lập trình nhưng phải khai báo và có khả năng giải thích sản phẩm.\n• Quyền sở hữu trí tuệ của đội không tự động chuyển cho đơn vị tổ chức, bảo trợ hoặc tài trợ.\n• Demo/PoC chỉ dùng tần số, thiết bị vô tuyến điện phù hợp quy định hiện hành (liên hệ Cục Tần số để được hướng dẫn); không tự ý phát sóng, thử nghiệm ngoài phạm vi được phép.\n• Ban Tổ chức có quyền từ chối hoặc yêu cầu điều chỉnh hồ sơ, demo nếu có nguy cơ vi phạm pháp luật."
+            }
+        ],
+        "contact_title": "Liên hệ Ban Tổ chức",
+        "contact": "Văn phòng Hội Vô tuyến - Điện tử Việt Nam\nTầng 3, Tòa nhà Cục Tần số vô tuyến điện, số 115 Trần Duy Hưng, Hà Nội\n\nTS. Nguyễn Đắc Cử\nĐiện thoại: 037.535.5155\nEmail: daccu91.spb@gmail.com",
+        "channels": [
+            {
+                "type": "phone",
+                "label": "Gọi điện",
+                "value": "037.535.5155",
+                "link": "tel:0375355155"
+            },
+            {
+                "type": "zalo",
+                "label": "Zalo",
+                "value": "037.535.5155",
+                "link": "https://zalo.me/0375355155"
+            },
+            {
+                "type": "facebook",
+                "label": "Fanpage",
+                "value": "facebook.com/revwic.vn",
+                "link": "https://web.facebook.com/revwic.vn/"
+            }
+        ]
+    },
+    "tech": {
+        "eyebrow": "Công nghệ 5G",
+        "title": "Giải pháp phải chứng minh được vai trò của 5G",
+        "intro": "Giải pháp cần lý giải nhu cầu về thông lượng, dữ liệu chiều lên, độ trễ, độ tin cậy, tính di động, mật độ thiết bị, vùng phủ, an toàn hoặc chi phí, kịch bản ứng dụng; chỉ ra cơ chế 5G nào tạo giá trị và đối chiếu với phương án 4G/Wi-Fi hoặc kết nối hỗn hợp. Không mặc định network slicing, QoS bảo đảm hoặc 5G riêng đều sẵn có trên mạng công cộng; các giả định phụ thuộc nhà mạng cần nêu rõ.",
+        "questions": [
+            {
+                "title": "Yêu cầu của bài toán",
+                "desc": "Bài toán có những yêu cầu nào về tốc độ, dữ liệu chiều lên, độ trễ, độ tin cậy, mật độ thiết bị, tính di động, vùng phủ, an toàn hoặc năng lượng? Cần nêu các chỉ tiêu có thể đánh giá."
+            },
+            {
+                "title": "Giá trị bổ sung của 5G",
+                "desc": "5G mang lại điều gì so với 4G, Wi-Fi, NB-IoT hoặc phương án khác? Phân tích có cơ sở, không mặc định 5G luôn tối ưu."
+            },
+            {
+                "title": "Phương án dự phòng",
+                "desc": "Khi vùng phủ, thiết bị, cấu hình mạng hoặc kinh phí bị hạn chế, phương án kết nối dự phòng và giới hạn của giải pháp là gì?"
+            }
+        ],
+        "resources_title": "Thư viện tài liệu 5G",
+        "resources_intro": "Mốc chuẩn hóa, số liệu, văn bản và tài liệu gốc từ Cục Tần số vô tuyến điện, Bộ Khoa học và Công nghệ, Liên minh Viễn thông Quốc tế (ITU), Dự án đối tác thế hệ thứ ba (3GPP), Hiệp hội GSM (GSMA) và ETSI, giúp các đội thi nắm vững nền tảng kỹ thuật lẫn quy định quản lý tần số trước khi xây dựng giải pháp.",
+        "resources": [
+            {
+                "source": "Cục Tần số",
+                "title": "Sách “5G, IoT và Thành phố thông minh”",
+                "desc": "Ấn phẩm của Bộ Khoa học và Công nghệ, Cục Tần số vô tuyến điện, NXB Khoa học - Công nghệ - Truyền thông (ISBN 978-604-45-1812-1). Đọc trên thư viện số ebook365, cần mua hoặc có gói thư viện.",
+                "link": "https://ebook365.vn/5g-iot-va-thanh-pho-thong-minh-r0v6W.html"
+            },
+            {
+                "source": "Cục Tần số",
+                "title": "Chuyên mục Thông tin di động 5G",
+                "desc": "Tin tức, phân tích của Cục Tần số vô tuyến điện về 5G trong nước và quốc tế: phổ tần, dự báo thuê bao, kết nối 5G với vệ tinh.",
+                "link": "https://www.rfd.gov.vn/tin-tuc/Pages/thongtindidong5G.aspx"
+            },
+            {
+                "source": "Cục Tần số",
+                "title": "Quy hoạch phổ tần số vô tuyến điện quốc gia",
+                "desc": "Trang quy hoạch phổ tần quốc gia, nền tảng xác định băng tần cho thông tin di động IMT, Wi-Fi, vệ tinh tại Việt Nam.",
+                "link": "https://rfd.gov.vn/quy-hoach/pages/quy-hoach-pho-tan.aspx"
+            },
+            {
+                "source": "Cục Tần số",
+                "title": "Quy hoạch băng tần",
+                "desc": "Các quy hoạch băng tần cụ thể, trong đó có các băng tần dành cho hệ thống thông tin di động 4G, 5G.",
+                "link": "https://rfd.gov.vn/quy-hoach/pages/quy-hoach-bang-tan.aspx"
+            },
+            {
+                "source": "Cục Tần số",
+                "title": "Văn bản quy phạm pháp luật về tần số vô tuyến điện",
+                "desc": "Luật, nghị định, thông tư, quy chuẩn liên quan quản lý và sử dụng tần số, thiết bị vô tuyến điện.",
+                "link": "https://rfd.gov.vn/van-ban/Pages/van-ban.aspx"
+            },
+            {
+                "source": "Cục Tần số",
+                "title": "Hướng dẫn thủ tục hành chính lĩnh vực tần số vô tuyến điện",
+                "desc": "Video và danh mục thủ tục cấp phép sử dụng tần số, thiết bị vô tuyến điện; cần tham khảo khi Demo/PoC có phát sóng vô tuyến.",
+                "link": "https://www.rfd.gov.vn/tin-tuc/pages/other.aspx?ItemID=3333"
+            },
+            {
+                "source": "ITU",
+                "title": "IMT-2020 (a.k.a. “5G”)",
+                "desc": "Trang chính thức của Nhóm công tác ITU-R WP 5D về chương trình IMT-2020: tiến trình chuẩn hóa, đánh giá công nghệ, Khuyến nghị ITU-R M.2150.",
+                "link": "https://www.itu.int/en/ITU-R/study-groups/rsg5/rwp5d/imt-2020/Pages/default.aspx"
+            },
+            {
+                "source": "ITU",
+                "title": "ITU’s approach to 5G",
+                "desc": "Bài tổng quan của ITU về vai trò của tổ chức trong 5G: tiêu chuẩn, phổ tần, hài hòa toàn cầu.",
+                "link": "https://www.itu.int/hub/2020/03/itus-approach-to-5g/"
+            },
+            {
+                "source": "ITU",
+                "title": "Recommendation ITU-R M.2083: IMT Vision 2020 and beyond",
+                "desc": "Khuyến nghị đặt khung tầm nhìn 5G, ba kịch bản sử dụng và các chỉ tiêu năng lực then chốt; tải miễn phí.",
+                "link": "https://www.itu.int/rec/R-REC-M.2083"
+            },
+            {
+                "source": "3GPP",
+                "title": "System architecture milestone of 5G Phase 1 is achieved",
+                "desc": "Giới thiệu kiến trúc hệ thống 5G (5GS) do nhóm 3GPP SA2 xây dựng: chức năng mạng lõi, phân lát mạng, kết nối 3GPP và ngoài 3GPP.",
+                "link": "https://www.3gpp.org/news-events/3gpp-news/sys-architecture"
+            },
+            {
+                "source": "3GPP",
+                "title": "Technical Journal articles on 3GPP 5G",
+                "desc": "Tuyển tập bài viết của chuyên gia 3GPP về đặc tả 5G: vô tuyến NR, mạng lõi 5GC, bảo mật 5G.",
+                "link": "https://www.3gpp.org/news-events/3gpp-news/ict-journal"
+            },
+            {
+                "source": "3GPP",
+                "title": "Release 18: the start of 5G-Advanced",
+                "desc": "Trang về Release 18, phiên bản mở đầu giai đoạn 5G-Advanced, kèm kế hoạch công việc của 3GPP.",
+                "link": "https://www.3gpp.org/specifications-technologies/releases/release-18"
+            },
+            {
+                "source": "GSMA",
+                "title": "The Mobile Economy 2026",
+                "desc": "Báo cáo thường niên của GSMA về kinh tế di động toàn cầu: đà phát triển 5G, AI, bảo mật viễn thông, GSMA Open Gateway.",
+                "link": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/"
+            },
+            {
+                "source": "GSMA",
+                "title": "The Mobile Economy Asia Pacific 2026",
+                "desc": "Báo cáo khu vực châu Á - Thái Bình Dương, có phân tích tỷ lệ kết nối 5G và xu hướng khai thác 5G.",
+                "link": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2026/08/The-Mobile-Economy-Asia-Pacific-2026.pdf"
+            },
+            {
+                "source": "GSMA",
+                "title": "Advancing the 5G Era: Benefits and Opportunity of 5G-Advanced",
+                "desc": "Sách trắng của GSMA về giá trị, kịch bản ứng dụng mới và tiến bộ kỹ thuật của 5G-Advanced.",
+                "link": "https://www.gsma.com/futurenetworks/wp-content/uploads/2022/09/Advancing-the-5G-Era-Whitepaper_20220920.pdf"
+            },
+            {
+                "source": "ETSI",
+                "title": "ETSI: 5G",
+                "desc": "Trang của Viện Tiêu chuẩn Viễn thông châu Âu về 5G, nhu cầu và các đặc tả liên quan.",
+                "link": "https://www.etsi.org/technologies/5g"
+            }
+        ],
+        "rounds_title": "Ba vòng thi",
+        "rounds": [
+            {
+                "tag": "VÒNG 1 · SƠ LOẠI",
+                "title": "Xét duyệt ý tưởng",
+                "points": [
+                    "Nộp hồ sơ trực tuyến tại www.revwic.vn: ý tưởng, vấn đề, người dùng, kiến trúc công nghệ, vai trò 5G, tính khả thi, bằng chứng kiểm chứng",
+                    "Chấm theo sáng tạo, khả thi, tính ứng dụng, tiềm năng phát triển; có thể phỏng vấn trực tuyến"
+                ],
+                "quota": "20 đội"
+            },
+            {
+                "tag": "VÒNG 2 · BÁN KẾT",
+                "title": "Phát triển, kiểm chứng",
+                "points": [
+                    "Kiến trúc hệ thống, mô phỏng, nguyên mẫu hoặc PoC, cơ sở đánh giá tính khả thi",
+                    "Không bắt buộc triển khai 5G thực tế hay phần cứng hoàn chỉnh"
+                ],
+                "quota": "10 đội"
+            },
+            {
+                "tag": "VÒNG 3 · CHUNG KẾT",
+                "title": "Trình diễn, bảo vệ",
+                "points": [
+                    "Đề xuất 10 phút trình bày/demo và 05 phút hỏi đáp trước hội đồng",
+                    "Trực tiếp tại Hà Nội; công bố kết quả, trao giải tại Lễ bế mạc"
+                ],
+                "quota": "Trao giải"
+            }
+        ],
+        "criteria_title": "Khung chấm điểm",
+        "criteria": [
+            {
+                "name": "Hiểu vấn đề thực tiễn và bối cảnh Việt Nam",
+                "v1": 15,
+                "v2": 10,
+                "v3": 5
+            },
+            {
+                "name": "Hiểu người dùng và bằng chứng xác thực vấn đề",
+                "v1": 15,
+                "v2": 10,
+                "v3": 5
+            },
+            {
+                "name": "Tác động xã hội, tính hòa nhập và bền vững",
+                "v1": 15,
+                "v2": 10,
+                "v3": 10
+            },
+            {
+                "name": "Giải pháp kỹ thuật và sự phù hợp của công nghệ 5G",
+                "v1": 15,
+                "v2": 15,
+                "v3": 10
+            },
+            {
+                "name": "Tính sáng tạo và nguyên bản",
+                "v1": 15,
+                "v2": 15,
+                "v3": 15
+            },
+            {
+                "name": "Đạo đức, an toàn và AI có trách nhiệm",
+                "v1": 10,
+                "v2": 5,
+                "v3": 5
+            },
+            {
+                "name": "Kế hoạch phát triển tiếp theo, trình bày và phản biện",
+                "v1": 10,
+                "v2": 10,
+                "v3": 15
+            },
+            {
+                "name": "Demo/PoC: mô phỏng, thử nghiệm hoặc nguyên mẫu",
+                "v1": 5,
+                "v2": 25,
+                "v3": 35
+            }
+        ],
+        "criteria_note": "Mỗi giải pháp nên được tối thiểu 03 giám khảo đánh giá độc lập; điểm tổng hợp là trung bình các phiếu hợp lệ. Demo/PoC không bắt buộc ở vòng sơ loại, đội chưa có Demo/PoC vẫn có thể đạt tối đa 95 điểm. Mô phỏng được chấm theo độ tin cậy và mức độ đáp ứng bài toán, không mặc định thấp điểm hơn phần cứng."
+    },
+    "timeline": {
+        "title": "Lịch trình cuộc thi",
+        "hint": "Các mốc xếp theo thời gian; mốc đang diễn ra hoặc sắp tới được tô sáng.",
+        "items": [
+            {
+                "start": "2026-12-01",
+                "end": "2026-12-31",
+                "date_text": "01/12 – 31/12/2026",
+                "title": "Nhận hồ sơ vòng sơ loại",
+                "desc": "Các đội đăng ký và nộp hồ sơ trực tuyến tại www.revwic.vn",
+                "mode": "Trực tuyến",
+                "action": "Nộp bài",
+                "link": "https://forms.gle/MxhBu2SNSpMc9Pz46"
+            },
+            {
+                "start": "2026-12-05",
+                "end": "2026-12-05",
+                "date_text": "05/12/2026",
+                "title": "Lễ phát động cuộc thi",
+                "desc": "Tòa nhà Cục Tần số vô tuyến điện, số 115 Trần Duy Hưng, phường Yên Hòa, Hà Nội",
+                "mode": "Trực tiếp",
+                "action": "",
+                "link": ""
+            },
+            {
+                "start": "2027-01-04",
+                "end": "2027-01-11",
+                "date_text": "04/01 – 11/01/2027",
+                "title": "Chấm sơ loại và công bố 20 đội",
+                "desc": "Đánh giá hồ sơ 04/01 – 10/01/2027; công bố kết quả dự kiến ngày 11/01/2027",
+                "mode": "Trực tuyến",
+                "action": "",
+                "link": ""
+            },
+            {
+                "start": "2027-01-12",
+                "end": "2027-02-26",
+                "date_text": "12/01 – 26/02/2027 (dự kiến)",
+                "title": "Phát triển, kiểm chứng giải pháp",
+                "desc": "Hoàn thiện giải pháp, mô phỏng, thử nghiệm, nguyên mẫu/PoC; cố vấn theo nhóm chủ đề cùng chuyên gia, doanh nghiệp",
+                "mode": "Trực tuyến",
+                "action": "",
+                "link": ""
+            },
+            {
+                "start": "2027-02-27",
+                "end": "2027-03-03",
+                "date_text": "27/02/2027 (dự kiến)",
+                "title": "Vòng bán kết",
+                "desc": "Trình bày, bảo vệ giải pháp trực tuyến; công bố 10 đội vào chung kết dự kiến ngày 03/03/2027",
+                "mode": "Trực tuyến",
+                "action": "",
+                "link": ""
+            },
+            {
+                "start": "2027-03-27",
+                "end": "2027-03-27",
+                "date_text": "27/03/2027 (dự kiến)",
+                "title": "Chung kết và Lễ trao giải",
+                "desc": "Tòa nhà Cục Tần số vô tuyến điện, số 115 Trần Duy Hưng, phường Yên Hòa, Hà Nội; công bố kết quả và trao giải tại Lễ bế mạc",
+                "mode": "Trực tiếp",
+                "action": "",
+                "link": ""
+            }
+        ]
+    },
+    "_next": 0
+}
