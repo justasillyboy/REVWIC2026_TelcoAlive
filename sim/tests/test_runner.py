@@ -22,7 +22,7 @@ def test_run_is_deterministic():
     b = run_experiment(tiny(), TINY_CFG, DEFAULT_POLICIES, seeds=[1, 2])
     pd.testing.assert_frame_equal(a, b)
     assert set(a.columns) >= {"seed", "policy", "people_hours", "people_dark_24h", "hamlets_dark_24h", "t90_h"}
-    assert set(a["policy"]) == {"B0", "B1", "B2-site", "B2", "SongSong-v0"}
+    assert set(a["policy"]) == {"B0", "B1", "B2-site", "B2", "SongSong-v0", "SongSong-v1"}
 
 
 def test_all_policies_see_the_same_scenario_per_seed():

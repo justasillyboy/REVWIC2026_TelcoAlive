@@ -13,6 +13,7 @@ from songsong.policies.b0_independent import B0Independent
 from songsong.policies.b1_static import B1Static
 from songsong.policies.b2_rotation import B2ManualRotation
 from songsong.policies.greedy import SongSongGreedy
+from songsong.policies.paced import SongSongPaced
 from songsong.radio.coverage import CoverageMap
 from songsong.scenario import sample_scenario
 from songsong.simulate import SimResult, simulate
@@ -32,6 +33,9 @@ DEFAULT_POLICIES: dict[str, PolicyFactory] = {
     "B2-site": lambda w, c: B2ManualRotation(w.sites, 6.0, Mode.FULL),
     "B2": lambda w, c: B2ManualRotation(w.sites, 6.0, Mode.COVERAGE_ONLY),
     "SongSong-v0": lambda w, c: SongSongGreedy(w.cmap, w.sites, c.power),
+    "SongSong-v1": lambda w, c: SongSongPaced(w.cmap, w.sites, c.power,
+                                              expected_restore_h=sum(c.scenario.restore_h_range) / 2,
+                                              dt_h=c.scenario.dt_h),
 }
 
 
