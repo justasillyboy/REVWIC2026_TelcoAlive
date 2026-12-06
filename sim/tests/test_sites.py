@@ -57,3 +57,12 @@ def test_hardened_marks_nearest_site_per_settlement():
     out = synthesize_hardened(sites, np.array([[104.501, 22.351]]))
     hard = [s for s in out if s.hardened]
     assert len(hard) == 1 and hard[0].operator == "Viettel" and abs(hard[0].lon - 104.5) < 1e-6
+
+
+def test_headerless_export_is_read():
+    noheader = Path(__file__).parent / "fixtures" / "ocid_noheader.csv"
+    assert len(load_opencellid(noheader, REGION)) == len(load_opencellid(FIX, REGION))
+
+
+def test_hardened_with_no_sites_returns_empty():
+    assert synthesize_hardened([], np.array([[104.5, 22.35]])) == []

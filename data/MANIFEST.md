@@ -14,3 +14,8 @@
 - Lớp 5G tổng hợp: Viettel 30%, VNPT 15%, MobiFone 10% số trạm. Giả định.
 - Trạm kiên cố cấp 4: trạm gần nhất với tâm mỗi cụm dân cư 2,5 km (27 cụm, xấp xỉ cấp xã, theo Thông tư 14/2025 Đ11.2.b).
 - OpenCelliD (CC BY-SA 4.0) sẽ thay thế khi có token.
+
+## OpenCelliD MCC 452 (07/12/2026)
+- Tải bằng token của đội (lưu trong `.env`, không commit). 16.842 cell: LTE 14.382, GSM 1.699, UMTS 743, NR 18.
+- Miền Bắc gần như chỉ có Hà Nội (21,0°N 105,8°E: 1.240 cell). Khung 21,5–23°N, 103,5–105,5°E chỉ có 77 cell LTE; **bbox Bảo Yên: 0 cell**; Thái Nguyên: 0 cell.
+- Kết luận: không có dữ liệu mở về vị trí trạm ở vùng núi → vòng 1 dùng trạm tổng hợp (ghi rõ trong hồ sơ); vòng 2 xin dữ liệu ẩn danh của nhà mạng tài trợ.

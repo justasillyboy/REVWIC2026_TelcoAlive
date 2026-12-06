@@ -28,8 +28,16 @@ def _in_bbox(lon, lat, region: Region):
     return (lon >= lon0) & (lon <= lon1) & (lat >= lat0) & (lat <= lat1)
 
 
+OCID_COLUMNS = ["radio", "mcc", "net", "area", "cell", "unit", "lon", "lat", "range", "samples",
+                "changeable", "created", "updated", "averageSignal"]
+
+
 def load_opencellid(csv_path: Path, region: Region) -> list[Site]:
-    df = pd.read_csv(csv_path)
+    """Read an OpenCelliD export; country exports have no header row, samples may."""
+    with pd.io.common.get_handle(csv_path, "r", compression="infer") as h:
+        first = h.handle.readline()
+    has_header = first.startswith("radio")
+    df = pd.read_csv(csv_path, header=0 if has_header else None, names=None if has_header else OCID_COLUMNS)
     df = df[(df["mcc"] == 452) & df["net"].isin(MNC_OPERATOR) & df["radio"].isin(["LTE", "NR"])]
     df = df.dropna(subset=["lon", "lat"])
     df = df[_in_bbox(df["lon"], df["lat"], region)]
@@ -84,6 +92,8 @@ def synthesize_nr_layers(sites: list[Site], nr_fraction: dict[str, float],
 
 def synthesize_hardened(sites: list[Site], settlement_lonlat: np.ndarray) -> list[Site]:
     """Mark the nearest site to each settlement as disaster-hardened (Thông tư 14/2025 Đ11.2.b)."""
+    if not sites:
+        return []
     xs, ys = _TO_UTM.transform(np.array([s.lon for s in sites]), np.array([s.lat for s in sites]))
     px, py = _TO_UTM.transform(settlement_lonlat[:, 0], settlement_lonlat[:, 1])
     nearest = {int(np.argmin((xs - a) ** 2 + (ys - b) ** 2)) for a, b in zip(px, py)}

@@ -56,6 +56,9 @@ def _cmd_sites(args) -> int:
             raise SystemExit(f"thiếu {csv}; tải bằng token OpenCelliD (OPENCELLID_TOKEN={'có' if token else 'chưa có'}) "
                              "hoặc chạy --synthetic")
         sites = load_opencellid(csv, cfg.region)
+        if not sites:
+            raise SystemExit("OpenCelliD không có cell LTE/NR nào trong bbox (dữ liệu cộng đồng thưa ở vùng núi); "
+                             "chạy lại với --synthetic")
     sites = synthesize_nr_layers(sites, NR_FRACTION, rng)
     centroids, _ = settlement_centroids(lonlat, pop, cluster_settlements(lonlat, link_m=COMMUNE_LINK_M))
     sites = synthesize_hardened(sites, centroids)
