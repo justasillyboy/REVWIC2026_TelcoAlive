@@ -42,16 +42,16 @@ def para(text: str, *, bullet=False, jc="both", sz=None, after=None) -> str:
             f"{body}</w:p>")
 
 
-def table(rows: list[list[str]], widths: list[int], header=True, sz=22) -> str:
+def table(rows: list[list[str]], widths: list[int], header=True, sz=22, bold_first_col=False, align="center") -> str:
     total = sum(widths)
     grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
     trs = []
     for r_i, row in enumerate(rows):
         tcs = []
         for c_i, cell in enumerate(row):
-            txt = f"**{cell}**" if header and r_i == 0 else cell
+            txt = f"**{cell}**" if (header and r_i == 0) or (bold_first_col and c_i == 0) else cell
             tcs.append(f'<w:tc><w:tcPr><w:tcW w:w="{widths[c_i]}" w:type="dxa"/></w:tcPr>'
-                       f'<w:p><w:pPr><w:spacing w:before="20" w:after="20"/><w:jc w:val="{"left" if c_i == 0 else "center"}"/></w:pPr>'
+                       f'<w:p><w:pPr><w:spacing w:before="20" w:after="20"/><w:jc w:val="{"left" if c_i == 0 else align}"/></w:pPr>'
                        f"{rich(txt, sz=sz)}</w:p></w:tc>")
         trs.append("<w:tr>" + "".join(tcs) + "</w:tr>")
     border = '<w:{0} w:val="single" w:sz="4" w:space="0" w:color="auto"/>'
@@ -115,6 +115,7 @@ def build(template: Path, out: Path, figure: Path | None, team: dict | None = No
 
     out_blocks = []
     cover_iter = iter(cover_list)
+    cover_rows: list[list[str]] = []
     i = 0
     section = None
     while i < len(blocks):
@@ -130,12 +131,15 @@ def build(template: Path, out: Path, figure: Path | None, team: dict | None = No
         if t.startswith("(") and t.endswith(")") and "<w:i/>" in b and section and section >= 2:
             i += 1  # drop template guidance line
             continue
+        if section == 1 and i + 1 < len(blocks) and re.fullmatch(r"\.{10,}", text(blocks[i + 1]).strip()):
+            cover_rows.append([t.rstrip(":").strip(), next(cover_iter)])
+            i += 2
+            continue
         if re.fullmatch(r"\.{10,}", t.strip()):
-            if section == 1:
-                out_blocks.append(para(next(cover_iter), jc="left"))
             i += 1  # section 2-9 dotted lines replaced by content above
             continue
         if t.startswith("Hồ sơ có thể sử dụng dữ liệu công khai"):
+            out_blocks.append(table(cover_rows, [2552, 6520], header=False, bold_first_col=True, align="left"))
             out_blocks.append(para(DATA_LINE))
             i += 1
             continue
