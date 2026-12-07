@@ -552,7 +552,7 @@ def test_total_power_ignores_unpaired_rails():
     - Lần mất sóng gần nhất kéo dài bao lâu?
     - Làm sao biết thôn nào còn sóng?
     - Cần thông tin gì, trước bao nhiêu giờ?
-- [ ] **Step 2:** Phỏng vấn ít nhất 2 kỹ sư nhà mạng và 1 cán bộ xã, hạn **18/12**. Mỗi buổi ghi vào `evidence_log.md`: ngày, vai trò, đơn vị (ẩn danh nếu được yêu cầu), câu trả lời chính, câu trích dẫn được phép dùng, và có đồng ý dùng trong hồ sơ hay không.
+- [ ] **Step 2:** *(Dời sang trước bán kết theo quyết định của đội 07/12; vòng 1 dùng bằng chứng công khai.)* Phỏng vấn ít nhất 2 kỹ sư nhà mạng và 1 cán bộ xã. Mỗi buổi ghi vào `evidence_log.md`: ngày, vai trò, đơn vị (ẩn danh nếu được yêu cầu), câu trả lời chính, câu trích dẫn được phép dùng, và có đồng ý dùng trong hồ sơ hay không.
 - [ ] **Step 3:** Nếu kỹ sư xác nhận đã có công cụ tự động tương tự thì báo ngay, để định vị lại theo mục 10 của bản thiết kế **trước khi viết hồ sơ**.
 - [ ] **Step 4:** Commit `docs: interview guide and evidence log`.
 
@@ -581,7 +581,7 @@ def test_total_power_ignores_unpaired_rails():
   Mục 5 trả lời đủ 3 câu hỏi bắt buộc theo mục 5 của bản thiết kế. Mọi con số đều trích từ `research-2026-12-07.md` hoặc `results/round1/`.
 - [ ] **Step 2: Tự chấm** theo bảng điểm vòng 1 (15/15/15/15/15/10/10/5). Với mỗi tiêu chí, ghi câu trong bản nháp đáp ứng nó. Tiêu chí nào chưa có câu thì sửa.
 - [ ] **Step 3: Chuyển sang docx** bằng skill `anthropic-skills:docx`, đổ nội dung vào mẫu WIC-02 gốc, giữ định dạng mẫu.
-  - Xuất PDF và kiểm tra **≤ 5 trang kể cả bìa**.
+  - Xuất PDF và kiểm tra **≤ 5 trang kể cả bìa**. *(07/12: Word cho đếm 5 trang, 2.219 từ; thêm 12 dòng cuối thì sang trang 6, tức còn khoảng 11 dòng trống.)*
   - Điền mẫu WIC-01 bằng thông tin đội do đội cung cấp.
 - [ ] **Step 4: Viết `video_script.md`**, 150 giây, 5 cảnh:
   1. (0–25 s) Yagi, 6.285 trạm tắt vì mất điện; thuyền chở xăng ở Thái Nguyên.
@@ -608,7 +608,7 @@ def test_total_power_ignores_unpaired_rails():
 | 07–09/12 | Task 1, 2; đội xin token OpenCelliD; bắt đầu Task 10 |
 | 10–13/12 | Task 3, 4 |
 | 14–17/12 | Task 5, 6, 7 |
-| 18–20/12 | Task 8; Task 9 xong; hạn phỏng vấn 18/12 |
+| 18–20/12 | Task 8; Task 9 xong (phỏng vấn dời sang trước bán kết) |
 | 21–26/12 | Task 11 (bản nháp 23/12, docx 25/12, video 26/12) |
 | 27–29/12 | Task 12, nộp |
 | 30–31/12 | Dự phòng |

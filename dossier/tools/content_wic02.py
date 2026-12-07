@@ -37,7 +37,9 @@ SECTIONS = {
         ("b", "**Người dùng:** (1) kỹ sư điều hành, ứng cứu thông tin của nhà mạng, người quyết định lịch phát sóng và "
               "điều xăng, máy phát; (2) ban chỉ huy phòng thủ dân sự xã, cần biết thôn nào còn sóng, lúc nào; "
               "(3) người dân vùng núi, phần đông là đồng bào dân tộc thiểu số."),
-        ("b", "**Bằng chứng phỏng vấn:** [ĐỘI ĐIỀN từ evidence_log.md: ≥ 2 kỹ sư nhà mạng, ≥ 1 cán bộ xã, có trích dẫn]."),
+        ("b", "**Kiểm chứng người dùng:** vòng 1 dựa trên chỉ đạo và văn bản công khai nêu trên. Trước bán kết, đội phỏng "
+              "vấn ít nhất 2 kỹ sư ứng cứu thông tin của nhà mạng và 1 cán bộ phòng thủ dân sự xã để kiểm tra ba giả định: "
+              "nhà mạng tắt được theo lớp; chưa có công cụ tự động liên nhà mạng; xã chấp nhận sóng theo khung giờ."),
     ],
     3: [
         ("b", "**Luân phiên bằng tay:** không có lịch tối ưu, không đo được bao nhiêu người còn sóng, không gắn với "
@@ -107,7 +109,8 @@ SECTIONS = {
               "Sở KH&CN các tỉnh miền núi."),
     ],
     7: [
-        ("b", "**0–30 ngày:** dữ liệu trạm ẩn danh từ nhà mạng (hoặc phân tích độ nhạy theo mật độ trạm); thêm hậu cần "
+        ("b", "**0–30 ngày:** phỏng vấn kỹ sư nhà mạng và cán bộ xã (bộ câu hỏi đã soạn); dữ liệu trạm ẩn danh từ nhà "
+              "mạng (hoặc phân tích độ nhạy theo mật độ trạm); thêm hậu cần "
               "xăng, máy phát trên đường thật; tái dựng lũ Thái Nguyên 10/2025 và bão Wipha ở Thanh Hóa."),
         ("b", "**30–60 ngày:** mạng 5G bằng phần mềm (Open5GS + srsRAN/OAI qua ZeroMQ, **không phát sóng**) với bộ điều "
               "khiển O-RAN; đo J mỗi lần suy luận của \"mắt AI\" trên Pi 5 + Hailo-8L, đối chiếu Jetson AGX Orin."),

@@ -160,16 +160,16 @@ Thể lệ không bắt buộc phần cứng. Mô phỏng "không mặc định 
 
 | Giai đoạn | Việc | Đầu ra |
 |---|---|---|
-| 07–14/12 | Lấy dữ liệu (OpenCelliD MCC 452, WorldPop, SRTM, OSM, IBTrACS); đọc toàn văn Thông tư 14 và TR 38.864 bản cuối; phỏng vấn 2–3 kỹ sư nhà mạng và 1 cán bộ phòng chống thiên tai xã | Gói dữ liệu một huyện; biên bản phỏng vấn |
+| 07–14/12 | Lấy dữ liệu (OpenCelliD MCC 452, WorldPop, SRTM, OSM, IBTrACS); đọc toàn văn Thông tư 14 và TR 38.864 bản cuối | Gói dữ liệu một huyện |
 | 15–28/12 | PoC vòng 1: bản đồ phụ thuộc K1 cho một huyện, so B0 với B2 với lập lịch tham lam; một con số dân-giờ đầu tiên; ảnh demo camera nhìn mực nước trên Pi 5 + Hailo-8L | Thuyết minh 5 trang (WIC-02), video 2–3 phút. **Nộp trước 29/12.** |
-| 12/01–26/02 | K2 đầy đủ với hậu cần; 5G phần mềm + RIC + xApp; K3 trên Pi 5 + Hailo-8L, đo năng lượng, đối chiếu Orin; Monte Carlo đủ đối chứng | Báo cáo WIC-03, bảng chỉ tiêu; bán kết trực tuyến 27/02 |
+| 12/01–26/02 | Phỏng vấn 2–3 kỹ sư nhà mạng và 1 cán bộ phòng chống thiên tai xã (vòng 1 dùng bằng chứng công khai); K2 đầy đủ với hậu cần; 5G phần mềm + RIC + xApp; K3 trên Pi 5 + Hailo-8L, đo năng lượng, đối chiếu Orin; Monte Carlo đủ đối chứng | Báo cáo WIC-03, bảng chỉ tiêu; bán kết trực tuyến 27/02 |
 | 04–27/03 | Trạm mini vật lý; kịch bản 10 phút có rút điện và dâng nước; video dự phòng | Báo cáo WIC-04; chung kết 27/03 |
 
 ## 10. Rủi ro
 
 | Rủi ro | Cách giảm |
 |---|---|
-| Một hãng hoặc nhà mạng đã có công cụ tương tự nội bộ | Hỏi thẳng khi phỏng vấn. Nếu có, định vị lại là lớp trung lập liên nhà mạng cho Cục Viễn thông và Sở KH&CN. |
+| Một hãng hoặc nhà mạng đã có công cụ tương tự nội bộ | Hỏi thẳng khi phỏng vấn trước bán kết. Nếu có, định vị lại là lớp trung lập liên nhà mạng cho Cục Viễn thông và Sở KH&CN. |
 | Số liệu công suất NES chỉ có từ bản nháp | Lấy TR 38.864 bản cuối, báo dải giá trị và phân tích độ nhạy. |
 | Ước lượng mực nước bằng camera kém khi mưa hoặc đêm | Đèn hồng ngoại, vạch tham chiếu cố định; báo độ chính xác thật kể cả khi kém; có phương án cảm biến phao rẻ làm đối chứng. |
 | Dựng 5G phần mềm và RIC mất thời gian | Giữ ở mức chứng minh tích hợp; phần đo chính nằm ở bản sao số và trạm mini. |

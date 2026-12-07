@@ -1,13 +1,13 @@
 # Hướng dẫn phỏng vấn: Sóng Sống (REV WIC 2026)
 
-Mục đích: lấy bằng chứng cho tiêu chí 2 của vòng 1 ("Hiểu người dùng và bằng chứng xác thực vấn đề", 15 điểm). Đồng thời kiểm tra hai giả định có thể làm đổi định vị dự án.
+Dùng cho bán kết và chung kết (quyết định 07/12/2026: vòng 1 không phỏng vấn, dùng bằng chứng công khai). Mục đích: củng cố tiêu chí "Hiểu người dùng và bằng chứng xác thực vấn đề". Đồng thời kiểm tra hai giả định có thể làm đổi định vị dự án.
 
 **Trước mỗi buổi:**
 - Giới thiệu đội và mục đích (cuộc thi sinh viên của Hội Vô tuyến - Điện tử Việt Nam).
 - Hỏi xin phép ghi chép, và hỏi được ghi tên, đơn vị hay chỉ ghi vai trò.
 - Không hỏi và không ghi dữ liệu nội bộ, bí mật kinh doanh hay thông tin cá nhân của khách hàng.
 
-**Hạn: 18/12/2026.** Tối thiểu: 2 kỹ sư nhà mạng và 1 cán bộ phòng chống thiên tai cấp xã.
+**Hạn: trước bán kết (27/02/2027).** Tối thiểu: 2 kỹ sư nhà mạng và 1 cán bộ phòng chống thiên tai cấp xã.
 
 ## A. Kỹ sư vận hành trạm, NOC hoặc ứng cứu thông tin của nhà mạng (tối đa 8 câu, khoảng 20 phút)
 
