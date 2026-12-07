@@ -34,9 +34,10 @@ def rich(text: str, sz=None) -> str:
     return "".join(out)
 
 
-def para(text: str, *, bullet=False, jc="both", sz=None, after=None) -> str:
-    ind = '<w:ind w:left="284" w:hanging="284"/>' if bullet else ""
-    sp = f'<w:spacing w:after="{after}"/>' if after is not None else ""
+def para(text: str, *, bullet=False, jc="both", sz=None, after=None, before=None, indent=None) -> str:
+    ind = '<w:ind w:left="284" w:hanging="284"/>' if bullet else (f'<w:ind w:left="{indent}"/>' if indent else "")
+    sp_attr = (f' w:before="{before}"' if before is not None else "") + (f' w:after="{after}"' if after is not None else "")
+    sp = f"<w:spacing{sp_attr}/>" if sp_attr else ""
     body = rich(("– " if bullet else "") + text, sz=sz)
     return (f'<w:p><w:pPr>{sp}{ind}<w:jc w:val="{jc}"/><w:rPr><w:noProof/><w:lang w:val="vi-VN"/></w:rPr></w:pPr>'
             f"{body}</w:p>")
@@ -57,12 +58,13 @@ def table(rows: list[list[str]], widths: list[int], header=True, sz=22, bold_fir
     border = '<w:{0} w:val="single" w:sz="4" w:space="0" w:color="auto"/>'
     borders = "".join(border.format(x) for x in ("top", "left", "bottom", "right", "insideH", "insideV"))
     return (f'<w:tbl><w:tblPr><w:tblW w:w="{total}" w:type="dxa"/><w:tblBorders>{borders}</w:tblBorders>'
-            f'<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>{grid}</w:tblGrid>{"".join(trs)}</w:tbl>')
+            f'<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="100" w:type="dxa"/>'
+            f'<w:bottom w:w="40" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>{grid}</w:tblGrid>{"".join(trs)}</w:tbl>')
 
 
 def image_para(rid: str, cx_emu: int, cy_emu: int) -> str:
     return (
-        '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="0"/></w:pPr><w:r><w:drawing>'
+        '<w:p><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="0"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'
         f'<wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx_emu}" cy="{cy_emu}"/>'
         '<wp:docPr id="101" name="fig1"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
         '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
@@ -92,8 +94,8 @@ def apply_team(team: dict) -> tuple[list[str], list[list[str]]]:
     cover = list(COVER)
     cover[0] = team["team_name"]
     cover[1] = team["school"]
-    people = "; ".join(f'{m["name"]} ({m["role_short"]})' for m in team["members"])
-    cover[3] = f'{people}. GVHD: {team["advisor"]["name"]}'
+    cover[3] = [f'{m["name"]} ({m["role_short"]})' for m in team["members"]]
+    cover[3].append(f'{team["advisor"]["name"]} (giảng viên hướng dẫn)')
     members = [[m["name"], m["role"]] for m in team["members"]]
     members.append([f'{team["advisor"]["name"]} (GVHD)', "Hướng dẫn học thuật"])
     return cover, members
@@ -115,7 +117,6 @@ def build(template: Path, out: Path, figure: Path | None, team: dict | None = No
 
     out_blocks = []
     cover_iter = iter(cover_list)
-    cover_rows: list[list[str]] = []
     i = 0
     section = None
     while i < len(blocks):
@@ -132,19 +133,26 @@ def build(template: Path, out: Path, figure: Path | None, team: dict | None = No
             i += 1  # drop template guidance line
             continue
         if section == 1 and i + 1 < len(blocks) and re.fullmatch(r"\.{10,}", text(blocks[i + 1]).strip()):
-            cover_rows.append([t.rstrip(":").strip(), next(cover_iter)])
+            value = next(cover_iter)
+            label = f"**{t.rstrip(':').strip()}:**"
+            if isinstance(value, list):  # one line per person
+                out_blocks.append(para(label, jc="left", after=0))
+                for k, line in enumerate(value):
+                    out_blocks.append(para(f"{k + 1}. {line}", jc="left", indent=284,
+                                           after=None if k == len(value) - 1 else 0))
+            else:
+                out_blocks.append(para(f"{label} {value}", jc="left"))
             i += 2
             continue
         if re.fullmatch(r"\.{10,}", t.strip()):
             i += 1  # section 2-9 dotted lines replaced by content above
             continue
         if t.startswith("Hồ sơ có thể sử dụng dữ liệu công khai"):
-            out_blocks.append(table(cover_rows, [2552, 6520], header=False, bold_first_col=True, align="left"))
-            out_blocks.append(para(DATA_LINE))
+            out_blocks.append(para(DATA_LINE, before=120))
             i += 1
             continue
         if b.startswith("<w:tbl>"):
-            out_blocks.append(table([["Thành viên", "Nhiệm vụ và đóng góp"]] + member_rows, [2835, 6237]))
+            out_blocks.append(table([["Thành viên", "Nhiệm vụ và đóng góp"]] + member_rows, [2835, 6237], align="left"))
             i += 1
             continue
         out_blocks.append(b)
@@ -165,7 +173,12 @@ def build(template: Path, out: Path, figure: Path | None, team: dict | None = No
         if 'Extension="png"' not in ct:
             ct = ct.replace("<Default Extension=\"xml\"", '<Default Extension="png" ContentType="image/png"/><Default Extension="xml"')
         ct_p.write_text(ct, encoding="utf-8")
-        w_cm, h_cm = 15.0, 8.4
+        import struct
+        with open(figure, "rb") as fh:
+            head = fh.read(24)
+        px_w, px_h = struct.unpack(">II", head[16:24])  # PNG IHDR
+        w_cm = 12.5
+        h_cm = w_cm * px_h / px_w
         fig_xml = image_para("rIdFig1", int(w_cm * 360000), int(h_cm * 360000)) + para(FIGURE_CAPTION, jc="center", sz=20)
         new_body = new_body.replace("__FIGURE__", fig_xml)
     else:

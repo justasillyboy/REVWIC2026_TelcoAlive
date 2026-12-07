@@ -14,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from content_wic02 import COVER, SUMMARY_WIC01  # noqa: E402
 
 THEME = "Nông thôn thông minh và hòa nhập số"
-RUN = '<w:r><w:rPr><w:noProof/><w:sz w:val="24"/><w:lang w:val="vi-VN"/></w:rPr><w:t xml:space="preserve">{}</w:t></w:r>'
+RUN = '<w:r><w:rPr><w:noProof/><w:lang w:val="vi-VN"/></w:rPr><w:t xml:space="preserve">{}</w:t></w:r>'
+CELL_RUN = '<w:r><w:rPr><w:noProof/><w:sz w:val="24"/><w:lang w:val="vi-VN"/></w:rPr><w:t xml:space="preserve">{}</w:t></w:r>'
 
 
 def ptext(p: str) -> str:
@@ -47,7 +48,7 @@ def fill(xml: str, team: dict) -> str:
             continue
         prev_dot = False
         if t == THEME:
-            p = set_text(p, THEME + "  ☒ (đội chọn)").replace("<w:noProof/><w:sz", "<w:b/><w:noProof/><w:sz", 1)
+            p = set_text(p, THEME + "  ☒ (đội chọn)").replace("<w:rPr><w:noProof/>", "<w:rPr><w:b/><w:noProof/>", 1)
         out.append(p)
     assert bi == len(blocks), f"filled {bi}/{len(blocks)} blocks"
     xml = "".join(out)
@@ -61,7 +62,7 @@ def fill(xml: str, team: dict) -> str:
             return tr
         mem = team["members"][int(first) - 1]
         for cell, v in zip(cells[1:], [mem["name"], mem["id"], school_short, mem["email"], mem["phone"]]):
-            tr = tr.replace(cell, cell.replace("</w:p>", RUN.format(escape(v)) + "</w:p>", 1), 1)
+            tr = tr.replace(cell, cell.replace("</w:p>", CELL_RUN.format(escape(v)) + "</w:p>", 1), 1)
         return tr
 
     return re.sub(r"<w:tr[ >].*?</w:tr>", row, xml, flags=re.S)
