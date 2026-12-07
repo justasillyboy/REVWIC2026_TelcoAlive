@@ -6,3 +6,6 @@ data/cache/
 __pycache__/
 .superpowers/
 results/**/*.npz
+dossier/private/
+~$*
+.DS_Store

@@ -559,7 +559,7 @@ def test_total_power_ignores_unpaired_rails():
 ### Task 11: Thuyết minh WIC-02, đơn WIC-01, video
 
 **Files:**
-- Create: `REVWIC2026/dossier/wic02_draft.md`, `REVWIC2026/dossier/video_script.md`, `REVWIC2026/dossier/WIC-02_SongSong.docx`, `REVWIC2026/dossier/WIC-01_SongSong.docx`
+- Create: `REVWIC2026/dossier/wic02_draft.md`, `REVWIC2026/dossier/video_script.md`, `REVWIC2026/dossier/WIC-02_TelcoAlive.docx`, `REVWIC2026/dossier/WIC-01_SongSong.docx`
 
 - [ ] **Step 1: Viết `wic02_draft.md`** theo đúng 9 mục của mẫu WIC-02. Ngân sách trang:
 

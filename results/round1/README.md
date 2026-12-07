@@ -19,9 +19,9 @@
 | B1 chỉ giữ vùng phủ, tĩnh | 74,1 | −9,9% | 34.209 | 21,7 | 29,8 | 3 |
 | B2-site luân phiên bật/tắt nguyên trạm | 75,5 | −8,2% | 24.252 | 16,3 | 28,4 | 3 |
 | B2 luân phiên, chỉ giữ vùng phủ | 82,3 | 0 | 21.012 | 14,4 | 31,0 | 5 |
-| Sóng Sống v0 (tham lam) | 79,1 | −3,9% | 28.792 | 19,6 | 30,6 | 15 |
-| **Sóng Sống v1** (nhịp năng lượng toàn vùng + ưu tiên nơi tối lâu) | **84,8** | **+3,1%** | 10.059 | 7,2 | **31,9** | 15 |
-| **Sóng Sống v2** (nhịp theo từng trạm + ưu tiên nơi tối lâu) | 79,5 | −3,4% | **816** | **0,4** | 31,2 | 15 |
+| TelcoAlive v0 (tham lam) | 79,1 | −3,9% | 28.792 | 19,6 | 30,6 | 15 |
+| **TelcoAlive v1** (nhịp năng lượng toàn vùng + ưu tiên nơi tối lâu) | **84,8** | **+3,1%** | 10.059 | 7,2 | **31,9** | 15 |
+| **TelcoAlive v2** (nhịp theo từng trạm + ưu tiên nơi tối lâu) | 79,5 | −3,4% | **816** | **0,4** | 31,2 | 15 |
 
 CI 95% dân-giờ (bootstrap theo từng chính sách, chưa ghép cặp): B2 9,12–9,24 triệu; v1 9,42–9,52 triệu; v2 8,83–8,92 triệu.
 

@@ -6,11 +6,11 @@
 COVER = [
     "[ĐỘI ĐIỀN tên đội]",
     "[ĐỘI ĐIỀN trường]",
-    "Sóng Sống: điều phối phát sóng luân phiên liên nhà mạng, giữ liên lạc cho vùng thiên tai khi mất điện lưới",
+    "TelcoAlive: điều phối phát sóng luân phiên liên nhà mạng, giữ liên lạc cho vùng thiên tai khi mất điện lưới",
     "Đỗ Minh Hiển (trưởng nhóm, AI biên và mạng vô tuyến); [ĐỘI ĐIỀN các thành viên khác, vai trò]",
     "Nông thôn thông minh và hòa nhập số (cảnh báo sớm, ứng phó thiên tai, cứu hộ cứu nạn)",
     "phát sóng luân phiên; roaming khẩn cấp; tiết kiệm năng lượng 5G NR; AI biên; liên lạc thiên tai",
-    "Khi bão lũ cắt điện, Sóng Sống lập lịch phát sóng luân phiên liên nhà mạng để giữ liên lạc cho nhiều "
+    "Khi bão lũ cắt điện, TelcoAlive lập lịch phát sóng luân phiên liên nhà mạng để giữ liên lạc cho nhiều "
     "người nhất, lâu nhất, và giảm số người bị cô lập kéo dài.",
 ]
 
@@ -51,7 +51,7 @@ SECTIONS = {
               "không điều chỉnh mạng vô tuyến."),
         ("b", "**Ở miền núi Việt Nam**, nhiều trạm là nguồn sóng duy nhất của cả một bản. Không có dữ liệu mở về vị trí "
               "trạm vùng núi: OpenCelliD không có cell nào trong khu vực nghiên cứu."),
-        ("b", "**Điểm mới của Sóng Sống:** lịch luân phiên **liên nhà mạng** theo thời gian; điều khiển riêng **lớp 5G**; "
+        ("b", "**Điểm mới của TelcoAlive:** lịch luân phiên **liên nhà mạng** theo thời gian; điều khiển riêng **lớp 5G**; "
               "thước đo theo **người ở từng thôn**; cho người điều hành chọn giữa \"nhiều dân-giờ nhất\" và "
               "\"ít người bị cô lập nhất\"; AI tại trạm tính cả điện năng của chính nó."),
     ],
@@ -84,7 +84,7 @@ SECTIONS = {
               "trạm 5G năm 2026). Kiến trúc O-RAN cho phép một bộ điều phối trung lập, liên nhà mạng, ra lệnh theo từng lớp."),
         ("b", "**So sánh:** mạng 4G thuần chỉ bật tắt được sóng mang; Wi-Fi, NB-IoT không thay được phủ sóng diện rộng "
               "cho cuộc gọi; vệ tinh (Thông tư 14/2025, Điều 6.2) là lớp dự phòng cho vùng truyền dẫn chết hẳn, "
-              "và Sóng Sống chỉ ra chính xác các vùng đó."),
+              "và TelcoAlive chỉ ra chính xác các vùng đó."),
         ("b", "**Giả định và dự phòng:** không giả định slicing hay QoS bảo đảm. Tính năng tiết kiệm năng lượng 5G (NES, "
               "Release 18) **chưa** tính vào kết quả: khi chỉ cần liên lạc khẩn cấp, tắt hẳn lớp 5G tốt hơn; NES có giá "
               "trị khi 5G là lớp phủ duy nhất hoặc cần dung lượng, sẽ kiểm chứng ở vòng 2. Trạm chưa hỗ trợ điều khiển "
@@ -96,8 +96,8 @@ SECTIONS = {
         ("t", [["Cách vận hành", "% dân-giờ có liên lạc", "Người cô lập > 24 h"],
                ["Mỗi trạm tự chạy tới cạn (không phối hợp)", "70,7", "41.115"],
                ["Luân phiên bằng tay giữa nhà mạng, tắt lớp dung lượng", "82,3", "21.012"],
-               ["Sóng Sống, mục tiêu (a) nhiều dân-giờ nhất", "84,8", "10.059"],
-               ["Sóng Sống, mục tiêu (b) ít người cô lập nhất", "79,5", "816"]], [4535, 2268, 2268]),
+               ["TelcoAlive, mục tiêu (a) nhiều dân-giờ nhất", "84,8", "10.059"],
+               ["TelcoAlive, mục tiêu (b) ít người cô lập nhất", "79,5", "816"]], [4535, 2268, 2268]),
         ("fig",),
         ("b", "Qua 8 phép thử độ nhạy (công suất, ắc quy, mô hình truyền sóng, mật độ 5G): mục tiêu (a) **hơn luân phiên "
               "bằng tay về dân-giờ ở 8/8** (+1,8% đến +7,0%) và có ít người cô lập hơn ở 7/8; mục tiêu (b) có **ít người "
@@ -142,3 +142,16 @@ MEMBERS = [
     ["[ĐỘI ĐIỀN]", ""],
     ["[ĐỘI ĐIỀN]", ""],
 ]
+
+# WIC-01 (đơn đăng ký), mục 4: tóm tắt tối đa 200 từ.
+SUMMARY_WIC01 = (
+    "Bão Yagi (9/2024) làm 6.285 trạm phát sóng mất liên lạc, phần lớn vì mất điện lưới. Khi mất điện, các nhà mạng "
+    "phát sóng luân phiên theo thỏa thuận thủ công; chưa công cụ nào trả lời: bật trạm nào, của mạng nào, lúc nào để "
+    "nhiều người nhất còn gọi được cứu hộ. TelcoAlive là bộ điều phối liên nhà mạng gồm: (1) bản đồ phụ thuộc theo địa "
+    "hình và dân số, cho biết thôn nào chỉ còn sóng nhờ trạm nào; (2) bộ lập lịch luân phiên, tắt lớp 5G và lớp dung "
+    "lượng để giữ sóng 4G băng thấp, dùng roaming khẩn cấp theo Thông tư 14/2025; (3) \"mắt AI\" trên Raspberry Pi 5 + "
+    "Hailo-8L tại trạm, ước lượng mực nước, dự báo thời gian sống của trạm; (4) bảng điều hành cho kỹ sư và cho xã. Mô "
+    "phỏng 50 kịch bản kiểu Yagi tại huyện Bảo Yên cũ (Lào Cai, trạm tổng hợp): so với luân phiên bằng tay, TelcoAlive "
+    "tăng dân-giờ có liên lạc từ 82,3% lên 84,8%, hoặc giảm người bị cô lập quá 24 giờ từ 21.012 xuống 816. AI chỉ đề "
+    "xuất, kỹ sư duyệt."
+)

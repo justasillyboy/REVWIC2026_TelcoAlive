@@ -2,7 +2,7 @@
 
 Keeps the template's header, headings, fonts, page size, margins and signature block;
 replaces dotted placeholder lines and the italic guidance lines with content.
-Usage: python3 build_wic02.py <template.docx> <out.docx> [figure.png]
+Usage: python3 build_wic02.py <template.docx> <out.docx> [figure.png] [--team dossier/private/team.json]
 """
 from __future__ import annotations
 
@@ -87,7 +87,20 @@ def render_block(item) -> str:
     raise ValueError(kind)
 
 
-def build(template: Path, out: Path, figure: Path | None) -> None:
+def apply_team(team: dict) -> tuple[list[str], list[list[str]]]:
+    """Fill cover and member table from a private team.json (kept out of git)."""
+    cover = list(COVER)
+    cover[0] = team["team_name"]
+    cover[1] = team["school"]
+    people = "; ".join(f'{m["name"]} ({m["role_short"]})' for m in team["members"])
+    cover[3] = f'{people}. GVHD: {team["advisor"]["name"]}'
+    members = [[m["name"], m["role"]] for m in team["members"]]
+    members.append([f'{team["advisor"]["name"]} (GVHD)', "Hướng dẫn học thuật"])
+    return cover, members
+
+
+def build(template: Path, out: Path, figure: Path | None, team: dict | None = None) -> None:
+    cover_list, member_rows = apply_team(team) if team else (COVER, MEMBERS)
     tmp = Path(tempfile.mkdtemp())
     zipfile.ZipFile(template).extractall(tmp)
     doc_p = tmp / "word" / "document.xml"
@@ -101,7 +114,7 @@ def build(template: Path, out: Path, figure: Path | None) -> None:
         return "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", b))
 
     out_blocks = []
-    cover_iter = iter(COVER)
+    cover_iter = iter(cover_list)
     i = 0
     section = None
     while i < len(blocks):
@@ -127,7 +140,7 @@ def build(template: Path, out: Path, figure: Path | None) -> None:
             i += 1
             continue
         if b.startswith("<w:tbl>"):
-            out_blocks.append(table([["Thành viên", "Nhiệm vụ và đóng góp"]] + MEMBERS, [2835, 6237]))
+            out_blocks.append(table([["Thành viên", "Nhiệm vụ và đóng góp"]] + member_rows, [2835, 6237]))
             i += 1
             continue
         out_blocks.append(b)
@@ -178,4 +191,11 @@ def build(template: Path, out: Path, figure: Path | None) -> None:
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]) if len(sys.argv) > 3 else None)
+    import json
+    args = sys.argv[1:]
+    team = None
+    if "--team" in args:
+        k = args.index("--team")
+        team = json.loads(Path(args[k + 1]).read_text(encoding="utf-8"))
+        del args[k:k + 2]
+    build(Path(args[0]), Path(args[1]), Path(args[2]) if len(args) > 2 else None, team)
