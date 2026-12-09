@@ -1,0 +1,6 @@
+relay_w=100 W  C1 backhaul   v3 vs B2 +14.7% people-hours (50/50 seeds); dark>24h B2 46013 -> v3 18079
+relay_w=100 W  C8 all        v3 vs B2 +18.2% people-hours (50/50 seeds); dark>24h B2 114235 -> v3 97936
+relay_w=150 W  C1 backhaul   v3 vs B2 +11.9% people-hours (50/50 seeds); dark>24h B2 46013 -> v3 18573
+relay_w=150 W  C8 all        v3 vs B2 +16.6% people-hours (50/50 seeds); dark>24h B2 114235 -> v3 99589
+relay_w=300 W  C1 backhaul   v3 vs B2 +6.7% people-hours (50/50 seeds); dark>24h B2 46013 -> v3 24270
+relay_w=300 W  C8 all        v3 vs B2 +10.7% people-hours (50/50 seeds); dark>24h B2 114235 -> v3 104512

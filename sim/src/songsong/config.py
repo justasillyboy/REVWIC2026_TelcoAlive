@@ -26,6 +26,7 @@ class PowerParams:
     ue_height_m: float
     default_site_height_m: float
     sources: dict[str, str] = field(default_factory=dict)
+    relay_w: float = 150.0  # RELAY mode: microwave IDU/ODU + controller + rectifier loss
 
 
 @dataclass(frozen=True)

@@ -13,6 +13,7 @@ class NetState:
     soc_wh: np.ndarray  # (n_sites,)
     alive: np.ndarray  # bool, battery above floor or never needed
     powered: np.ndarray  # bool, grid or generator present
+    flood_eta_h: np.ndarray | None = None  # site-agent forecast of water at equipment (inf = none); None = no agents
 
 
 class Policy(Protocol):

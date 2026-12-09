@@ -16,6 +16,8 @@ def site_power_w(site: Site, mode: Mode, p: PowerParams) -> float:
     """
     if mode == Mode.OFF:
         return 0.0
+    if mode == Mode.RELAY:
+        return p.relay_w
     lte_carriers = max(1, sum(layer.startswith("LTE") for layer in site.layers))
     if mode == Mode.COVERAGE_ONLY:
         return p.site_overhead_w + p.sectors_per_site * p.lte_sector_w

@@ -9,3 +9,6 @@ results/**/*.npz
 dossier/private/
 ~$*
 .DS_Store
+video/build/
+video/*.mp4
+video/assets/scene_data.npz

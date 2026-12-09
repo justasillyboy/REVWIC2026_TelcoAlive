@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>TelcoAlive · Trung tâm điều phối</title>
+<meta name="claude:search" content="Bảng điều hành TelcoAlive phát lại một kịch bản mất điện lưới 72 giờ trên bản đồ địa hình vùng núi: trạm phát sóng của ba nhà mạng, đường viba, dân còn sóng và mất sóng. Người xem kéo thanh thời gian, chuyển giữa màn hình kỹ sư nhà mạng, ban chỉ huy xã và thẻ trạm. Giao diện tối kiểu trung tâm điều hành mạng (NOC dashboard), dữ liệu mô phỏng.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="logo"></span><div><b>TelcoAlive</b><small>Trung tâm điều phối liên nhà mạng</small></div></div>
+    <div class="scen"><span class="dot red"></span><span id="scenTitle">Mất điện lưới kiểu bão Yagi</span><small id="scenSub"></small></div>
+    <div class="clock"><small>Thời gian từ lúc mất điện</small><b id="clock">00:00</b></div>
+    <div class="sim">DỮ LIỆU MÔ PHỎNG</div>
+  </header>
+  <main>
+    <section id="mapWrap">
+      <canvas id="map"></canvas>
+      <div class="legend">
+        <div><i class="sw amber"></i>Dân còn sóng</div>
+        <div><i class="sw redc"></i>Dân mất sóng</div>
+        <div><i class="hex on"></i>Trạm phát (4G băng thấp)</div>
+        <div><i class="hex relay"></i>Chỉ chuyển tiếp viba</div>
+        <div><i class="hex grid"></i>Có điện lưới / máy phát</div>
+        <div><i class="hex off"></i>Tắt để giữ ắc quy</div>
+        <div class="ops"><b style="color:var(--viettel)">Viettel</b> · <b style="color:var(--vnpt)">VNPT</b> · <b style="color:var(--mobi)">MobiFone</b></div>
+      </div>
+      <div id="mapTag"></div>
+    </section>
+    <section id="side">
+      <div class="kpis">
+        <div class="kpi"><small>Dân còn liên lạc</small><b id="kConn">–</b><span id="kConnSub"></span></div>
+        <div class="kpi"><small>So với luân phiên bằng tay</small><b id="kVs">–</b><span id="kVsSub"></span></div>
+        <div class="kpi"><small>Trạm phát · chuyển tiếp · tắt</small><b id="kSites">–</b><span id="kSitesSub"></span></div>
+        <div class="kpi"><small>Ắc quy còn lại (toàn vùng)</small><b id="kEnergy">–</b><span id="kEnergySub"></span></div>
+      </div>
+      <nav class="tabs">
+        <button data-view="ops" class="on">Kỹ sư nhà mạng</button>
+        <button data-view="commune">Ban chỉ huy xã</button>
+        <button data-view="site">Thẻ trạm</button>
+      </nav>
+      <div id="panel"></div>
+    </section>
+  </main>
+  <footer>
+    <canvas id="timeline"></canvas>
+  </footer>
+  <input id="scrub" type="range" min="0" max="71.75" step="0.25" value="0" aria-label="Giờ sau mất điện">
+</div>
+<script src="app.js"></script>
+</body>
+</html>

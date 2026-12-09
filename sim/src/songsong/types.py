@@ -12,6 +12,7 @@ class Mode(enum.IntEnum):
     COVERAGE_ONLY = 1  # one low-band LTE carrier, 5G layer off
     NR_NES = 2  # all layers, NR in a network-energy-saving state
     FULL = 3
+    RELAY = 4  # radio off, microwave/transmission kept on for the sites behind it
 
 
 @dataclass(frozen=True)

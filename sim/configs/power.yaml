@@ -13,6 +13,7 @@ link_margin_db: 20
 hata_env: suburban
 ue_height_m: 1.5
 default_site_height_m: 30
+relay_w: 150
 sources:
   lte_sector_w: "Giả định (một sóng mang LTE băng thấp, tải thấp); phân tích độ nhạy 150/400 W"
   nr_aau_w_full: "Huawei qua Fierce Network: AAU 64T64R tối đa ~1-1,4 kW; lấy cận dưới"
@@ -28,3 +29,4 @@ sources:
   hata_env: "Hata hiệu chỉnh ngoại ô cho đồi núi có rừng; Hata nông thôn mở cho trung bình 15 trạm/người, phi thực tế"
   ue_height_m: "Chuẩn mô hình Hata"
   default_site_height_m: "Giả định khi OpenCelliD không có chiều cao"
+  relay_w: "Giả định chế độ chỉ chuyển tiếp: tắt vô tuyến, giữ viba (IDU + ODU ~60-100 W) + điều khiển + tổn hao chỉnh lưu; độ nhạy 100/300 W"

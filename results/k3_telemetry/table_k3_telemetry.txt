@@ -1,0 +1,10 @@
+                                       people_hours  people_dark_24h  ph_share_pct  delta_vs_B2_pct  monitored_sites
+policy                                                                                                              
+B2                                       9184783.80         21011.94         82.30             0.00              NaN
+v1 telemetry 0%                          9414616.49         18213.52         84.36             2.50              0.0
+v1 telemetry 15% random                  9444757.91         15157.17         84.63             2.83             20.0
+v1 telemetry 30% random                  9462016.47         14085.16         84.78             3.02             39.0
+v1 telemetry 15% random + 15% K1 kits    9459293.39          9420.63         84.76             2.99             40.0
+v1 telemetry 100%                        9468813.41         10058.61         84.84             3.09            130.0
+
+K1 kits > 30% random: 26/50 seeds

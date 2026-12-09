@@ -1,0 +1,75 @@
+"""Voice-over (Vietnamese), v2 09/12/2026. `sub` is the on-screen subtitle; the TTS text is derived from it.
+
+say(): numbers and English terms are spelled for vi-VN-NamMinhNeural through PRON and SAY_OVERRIDE.
+Change a pronunciation in PRON only, then rerun make_vo.py.
+"""
+import re
+
+VOICE = "vi-VN-NamMinhNeural"
+RATE = "+10%"
+
+PRON = {  # subtitle token -> how the Vietnamese voice should say it
+    "TelcoAlive": "Teo-cô A-lai",  # mẫu A, chốt 09/12
+    "5G": "năm-gờ",
+    "4G": "bốn-gờ",
+    "O-RAN": "Ô-ran",
+    "Raspberry Pi": "Rát-bơ-ri Pai",
+    "Hailo": "Hai-lô",
+}
+
+VO = [  # (key, subtitle)
+    ("p1", "Phần lớn các trạm không hỏng, mà cạn điện. Khi điện lưới mất, trạm chỉ còn sống bằng ắc quy và máy nổ."),
+    ("p2", "Các nhà mạng đã phải thỏa thuận phát sóng luân phiên bằng tay. Nhưng chưa có công cụ nào trả lời: "
+           "bật trạm nào, của mạng nào, lúc nào, để nhiều người nhất còn gọi được cứu hộ?"),
+    ("w1", "TelcoAlive ra đời để trả lời câu hỏi đó: một bộ điều phối trung lập cho cả ba nhà mạng, "
+           "giữ sóng cho nhiều người nhất cho tới khi điện về."),
+    ("w2", "Hệ thống có bốn chức năng: bản đồ phụ thuộc, lập lịch phát sóng, lớp dữ liệu trạm, và bảng điều hành."),
+    ("s1", "Chúng tôi kiểm chứng trên bản sao số Bảo Yên, Lào Cai: địa hình và 168 nghìn dân thật, "
+           "130 trạm mô phỏng của ba nhà mạng, nối nhau bằng viba."),
+    ("s2", "Bão cắt điện lưới. Mỗi trạm chỉ còn ắc quy cho vài giờ."),
+    ("k1", "Vấn đề một: tắt nhầm một trạm, cả bản có thể mất sóng. Bản đồ phụ thuộc tính vùng phủ từng trạm "
+           "theo địa hình và dân số, chỉ ra thôn nào chỉ còn sóng nhờ một trạm, và trạm nào là mắt xích viba "
+           "của cả chuỗi phía sau."),
+    ("k2", "Vấn đề hai: ắc quy có hạn, không ai biết khi nào có điện. Cứ 15 phút, bộ lập lịch chọn lại trạm phát "
+           "để giữ sóng cho nhiều người nhất, luân phiên giữa các mạng; thuê bao mạng khác chuyển vùng sang trạm đang phát."),
+    ("k2b", "Trạm 5G tốn điện gấp 2,5 đến 3,5 lần trạm 4G. Qua giao diện mở O-RAN, TelcoAlive chỉ giữ "
+            "một sóng 4G băng thấp. Ở trạm trung chuyển, nó tắt vô tuyến nhưng giữ viba cho các trạm phía sau."),
+    ("k3", "Vấn đề ba: lịch chỉ đúng khi biết ắc quy thật, mà nhiều trạm cũ không báo được. Lớp dữ liệu trạm đọc "
+           "ắc quy từ giám sát của nhà mạng, và gắn bộ đo giá rẻ ở 40 trạm do bản đồ phụ thuộc chọn. "
+           "Thiếu dữ liệu này, thêm tám nghìn người bị cô lập quá một ngày."),
+    ("k4", "Cuối cùng, con người quyết định. Trên bảng điều hành, kỹ sư nhà mạng xem lệnh kèm lý do rồi duyệt; "
+           "ban chỉ huy xã biết thôn nào sắp mất sóng, để đưa điện thoại vệ tinh tới đúng chỗ."),
+    ("r1", "Chúng tôi thử chín tình huống thiên tai vùng núi, mỗi tình huống 50 kịch bản kiểm tra độc lập."),
+    ("r2", "TelcoAlive hơn luân phiên bằng tay ở cả chín tình huống, ở từng kịch bản. "
+           "Khi có truyền dẫn viba, nó giữ thêm 10 đến 22% dân-giờ có liên lạc."),
+    ("e1", "Vòng tới: dữ liệu ẩn danh của nhà mạng, mạng 5G phần mềm chuẩn O-RAN, "
+           "và trạm mini có ắc quy thật trên Raspberry Pi và Hailo."),
+    ("e2", "TelcoAlive: giữ cho còn sóng, để mọi lời kêu cứu đều đến được."),
+]
+
+SAY_OVERRIDE = {  # numbers the voice must read in words
+    "168 nghìn": "một trăm sáu mươi tám nghìn",
+    "130 trạm": "một trăm ba mươi trạm",
+    "15 phút": "mười lăm phút",
+    "Thông tư 14": "Thông tư mười bốn",
+    "2,5 đến 3,5 lần": "hai phẩy năm đến ba phẩy năm lần",
+    "40 trạm": "bốn mươi trạm",
+    "50 kịch bản": "năm mươi kịch bản",
+    "10 đến 22%": "mười đến hai mươi hai phần trăm",
+}
+
+
+def say(sub: str) -> str:
+    s = sub
+    for a, b in SAY_OVERRIDE.items():
+        s = s.replace(a, b)
+    for a in sorted(PRON, key=len, reverse=True):
+        s = re.sub(re.escape(a), PRON[a], s)
+    s = s.replace("dân-giờ", "dân giờ")
+    assert not re.search(r"\d", s), f"digit left for TTS: {s}"
+    return s
+
+
+if __name__ == "__main__":
+    for k, sub in VO:
+        print(k, "|", say(sub))

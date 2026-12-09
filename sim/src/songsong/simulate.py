@@ -14,6 +14,7 @@ import numpy as np
 
 from songsong.config import PowerParams
 from songsong.energy import site_power_w, step_battery
+from songsong.hazard import FloodScenario, flood_eta
 from songsong.policies.base import NetState, Policy
 from songsong.radio.coverage import CoverageMap
 from songsong.scenario import Scenario
@@ -30,11 +31,25 @@ class SimResult:
     modes: np.ndarray  # (n_steps, n_sites)
     baseline_pop: float
     baseline: np.ndarray | None = None  # bool (n_cells,), covered when every site is up
+    soc_wh: np.ndarray | None = None  # (n_steps, n_sites) battery after each step
+    serving: np.ndarray | None = None  # bool (n_steps, n_sites): on air with a working chain to a hub
 
 
 def simulate(cmap: CoverageMap, sites: list[Site], scen: Scenario, policy: Policy, p: PowerParams,
-             min_on_h: float = 1.0) -> SimResult:
-    """min_on_h: a site switched on stays on at least this long (unless powered or dead), for every policy."""
+             min_on_h: float = 1.0, flood: FloodScenario | None = None, hazards=None) -> SimResult:
+    """min_on_h: a site switched on stays on at least this long (unless powered or dead), for every policy.
+
+    flood: optional site flooding (K3 experiment). A flooded site is dead from reach_h on, grid or not;
+    policies see `flood_eta_h` (what site agents report) in the state.
+    hazards: optional stress.Hazards (mountain stress cases): destroyed sites, staggered grid loss,
+    backhaul tree (a site serves only if its whole chain to a hub is on air).
+    """
+    if hazards is not None and hazards.flood is not None:
+        flood = hazards.flood
+    parent = hazards.parent if hazards is not None else None
+    if parent is not None:
+        from songsong.stress import chain_ok, depth_order
+        order = depth_order(parent)
     n_steps = int(round(scen.horizon_h / scen.dt_h))
     n_sites = len(sites)
     base = cmap.cov.any(axis=0)
@@ -43,6 +58,8 @@ def simulate(cmap: CoverageMap, sites: list[Site], scen: Scenario, policy: Polic
     alive = soc > floor
     power_table = np.array([[site_power_w(s, m, p) for m in Mode] for s in sites])  # (n_sites, 4)
     modes_log = np.zeros((n_steps, n_sites), dtype=int)
+    soc_log = np.zeros((n_steps, n_sites))
+    serv_log = np.zeros((n_steps, n_sites), dtype=bool)
     cell_conn = np.zeros((n_steps, cmap.pop.size), dtype=bool)
     t_h = np.arange(n_steps) * scen.dt_h
     min_steps = max(1, int(round(min_on_h / scen.dt_h)))
@@ -50,7 +67,18 @@ def simulate(cmap: CoverageMap, sites: list[Site], scen: Scenario, policy: Polic
     prev_mode = np.zeros(n_sites, dtype=int)
     for k, t in enumerate(t_h):
         powered = (t >= scen.grid_restore_h) | (t >= scen.generator_arrival_h)
-        modes = np.asarray(policy.decide(NetState(float(t), soc.copy(), alive.copy(), powered.copy())), dtype=int)
+        if hazards is not None:
+            powered = powered | (t < hazards.outage_start_h)
+            gone = t >= hazards.dead_from_h
+            alive = alive & ~gone
+            powered = powered & ~gone
+        eta = None
+        if flood is not None:
+            drowned = t >= flood.reach_h
+            alive = alive & ~drowned
+            powered = powered & ~drowned
+            eta = flood_eta(flood, float(t))
+        modes = np.asarray(policy.decide(NetState(float(t), soc.copy(), alive.copy(), powered.copy(), eta)), dtype=int)
         held = (on_left > 0) & (modes == int(Mode.OFF)) & alive & ~powered
         modes = np.where(held, prev_mode, modes)  # keep the minimum on-window
         modes = np.where(powered, int(Mode.FULL), modes)
@@ -62,8 +90,11 @@ def simulate(cmap: CoverageMap, sites: list[Site], scen: Scenario, policy: Polic
         soc, still = step_battery(soc, draw, scen.dt_h, floor)
         alive = alive & still
         on_air = powered | (alive & (modes != int(Mode.OFF)))
-        cell_conn[k] = cmap.cov[on_air].any(axis=0) & base
+        serving = chain_ok(on_air, parent, order) if parent is not None else on_air
+        cell_conn[k] = cmap.cov[serving & (modes != int(Mode.RELAY))].any(axis=0) & base
+        soc_log[k], serv_log[k] = soc, serving
         modes_log[k] = np.where(on_air, modes, int(Mode.OFF))
         prev_mode = np.where(on_air, modes, int(Mode.OFF))
     connected_pop = (cell_conn * cmap.pop).sum(axis=1)
-    return SimResult(t_h, scen.dt_h, cell_conn, cmap.pop, connected_pop, modes_log, float(cmap.pop[base].sum()), base)
+    return SimResult(t_h, scen.dt_h, cell_conn, cmap.pop, connected_pop, modes_log, float(cmap.pop[base].sum()), base,
+                     soc_log, serv_log)

@@ -1,5 +1,8 @@
 # Kết quả vòng 1: bản sao số Bảo Yên, kịch bản mất điện kiểu Yagi
 
+> **Lưu ý 09/12/2026.** Mô hình ở đây chưa có truyền dẫn viba. Khi thêm cây viba (kiểm thử áp lực, `results/stress/README.md`), lịch v1 bên dưới **thua** luân phiên bằng tay (−10,2% dân-giờ); bản v3 biết cây viba và có chế độ chỉ giữ viba thắng ở 9/9 tình huống. Hồ sơ và video dùng kết quả kiểm thử áp lực làm kết quả chính.
+
+
 - **Mã nguồn tạo ra các số dưới đây:** commit `0e1e733`. Chạy lại:
   - `cd sim && uv run songsong run --config configs/baoyen_yagi.yaml --out ../results/round1`, khoảng 20 s cho 50 seed × 7 chính sách trên MacBook;
   - `cd sim && uv run python scripts/sensitivity.py 50` → `sensitivity.md`.
