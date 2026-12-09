@@ -6,8 +6,7 @@
 COVER = [
     "[ĐỘI ĐIỀN tên đội]",
     "[ĐỘI ĐIỀN trường]",
-    "TelcoAlive: Nền tảng bản sao số điều phối năng lượng mạng di động 4G/5G liên nhà mạng, duy trì liên lạc khẩn cấp "
-    "cho vùng núi khi thiên tai gây mất điện diện rộng",
+    "TelcoAlive: Điều phối phát sóng 4G/5G liên nhà mạng giữ liên lạc vùng núi khi thiên tai mất điện",
     "Đỗ Minh Hiển (trưởng nhóm, AI biên và mạng vô tuyến); [ĐỘI ĐIỀN các thành viên khác, vai trò]",
     "Nông thôn thông minh và hòa nhập số (cảnh báo sớm, ứng phó thiên tai, cứu hộ cứu nạn)",
     "phát sóng luân phiên; roaming khẩn cấp; điều khiển theo lớp 5G/O-RAN; truyền dẫn viba; bản sao số; liên lạc thiên tai",

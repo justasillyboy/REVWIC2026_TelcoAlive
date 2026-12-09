@@ -89,4 +89,4 @@ Thư viện vẽ bản đồ cho dashboard, bố cục chi tiết, bản nhạc 
   - v1 không biết viba nên thua luân phiên bằng tay;
   - v3 thắng ở 9/9 tình huống, 50/50 kịch bản mỗi tình huống.
 - Chi tiết, dự đoán ghi trước và nhật ký sửa lỗi: `results/stress/README.md`, `sim/scripts/stress_mountain.py`.
-- Tên đề tài mới: **"TelcoAlive: Nền tảng bản sao số điều phối năng lượng mạng di động 4G/5G liên nhà mạng, duy trì liên lạc khẩn cấp cho vùng núi khi thiên tai gây mất điện diện rộng"**.
+- Tên đề tài mới: **"TelcoAlive: Điều phối phát sóng 4G/5G liên nhà mạng giữ liên lạc vùng núi khi thiên tai mất điện"**.
