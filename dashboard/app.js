@@ -88,7 +88,7 @@ function render() {
   const h = K * D.meta.dt_h;
   $("clock").textContent = `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`;
   drawMap(S); kpis(S); drawTimeline();
-  if (view === "ops") opsView(S); else if (view === "commune") communeView(S); else siteView(S);
+  if (view === "ops") opsView(S); else if (view === "commune") communeView(S); else if (view === "backup") backupView(); else siteView(S);
 }
 
 // ---------- KPIs ----------
@@ -147,6 +147,7 @@ function drawMap(S) {
     g.lineWidth = 1.6; g.strokeStyle = OPC[s.op]; g.stroke();
     if (dead) { g.strokeStyle = "#ff5d5d99"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x - 4, y - 4); g.lineTo(x + 4, y + 4); g.moveTo(x + 4, y - 4); g.lineTo(x - 4, y + 4); g.stroke(); }
   });
+  if (view === "backup") drawBackup(g);
   if (view === "site" && sel != null && sel >= 0) {
     const s = D.sites[sel], [x, y] = proj(s.lon, s.lat);
     g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 16, 0, Math.PI * 2); g.stroke();
@@ -263,6 +264,46 @@ function siteView(S) {
     `<div class="card"><div class="sub">Phụ thuộc (Khối 1)</div><b style="font-size:30px;display:block;margin:6px 0">${fmt(s.sole)}</b><div class="sub">người chỉ có sóng từ trạm này</div>` +
     `<b style="font-size:30px;display:block;margin:14px 0 6px">${fmt(only)}</b><div class="sub">người đang được trạm này giữ sóng một mình</div>` +
     `<b style="font-size:30px;display:block;margin:14px 0 6px">${kids[sel].length}</b><div class="sub">trạm nhận viba trực tiếp từ trạm này</div></div></div>`;
+}
+
+// ---------- K5: backup planning before the storm season (results/k5, not tied to the replay clock) ----------
+const CAUSE = {chain: "đứt chuỗi viba", dead: "trạm cạn ắc quy", idle: "lịch ưu tiên nơi khác"};
+function hamletLabel(h) { const c = clusters.find(c => c.id === h.id); return c ? c.label : `Cụm nhỏ #${h.id}`; }
+function drawBackup(g) {
+  g.fillStyle = "rgba(7,13,24,0.55)"; g.fillRect(0, 0, 884, 758);
+  const B = D.backup, sat = new Set(B.sat10);
+  for (const h of B.hamlets) {
+    const f = (h.f_c1 + h.f_c8) / 2; if (f <= 0) continue;
+    const [x, y] = proj(h.lon, h.lat), r = 4 + Math.sqrt(h.pop) / 9;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+    g.fillStyle = `rgba(214,64,80,${0.15 + 0.6 * f})`; g.fill();
+  }
+  for (const h of B.hamlets) {
+    if (!sat.has(h.id)) continue;
+    const [x, y] = proj(h.lon, h.lat);
+    g.save(); g.translate(x, y); g.rotate(Math.PI / 4);
+    g.fillStyle = "#ffd166"; g.shadowColor = "#ffd166"; g.shadowBlur = 12; g.fillRect(-6, -6, 12, 12); g.restore();
+    g.shadowBlur = 0; g.fillStyle = "#ffd166"; g.font = "600 12px system-ui"; g.fillText(hamletLabel(h).replace("Cụm dân cư ", ""), x + 10, y + 4);
+  }
+}
+function backupView() {
+  const B = D.backup, c = B.cuts, by = Object.fromEntries(B.hamlets.map(h => [h.id, h]));
+  const bar = (v, col) => `<div class="bar"><i style="width:${Math.max(v, 0).toFixed(0)}%;background:${col}"></i></div>`;
+  const row = (t, k, col) => `<div class="row c-row"><div><b>${t}</b></div>${bar(c[k]["C1 backhaul"], col)}<div style="text-align:right">` +
+    `<b>${pct(c[k]["C1 backhaul"] / 100, 0)}</b> đứt viba · <b>${pct(c[k]["C8 all"] / 100, 0)}</b> mọi rủi ro</div></div>`;
+  $("panel").innerHTML =
+    `<div class="hdr"><span>Kế hoạch dự phòng trước mùa bão (K5) · 10 đầu cuối vệ tinh</span><span class="tag warn">50 kịch bản giữ riêng</span></div>` +
+    `<div class="note" style="margin-top:0">Giảm số người ở thôn mất <b>kênh cứu hộ</b> quá 24 giờ (không còn máy nào gọi được), so với chỉ lập lịch. ` +
+    `Gốc: ${fmt(B.dark_ref["C1 backhaul"])} người (đứt viba) · ${fmt(B.dark_ref["C8 all"])} người (mọi rủi ro cùng lúc).</div>` +
+    row("Vệ tinh · vị trí TelcoAlive chọn", "sat_planner", "var(--amber)") +
+    row("Vệ tinh · 10 thôn đông dân nhất", "sat_populous", "#8b9ab3") +
+    row("Vệ tinh · đặt ngẫu nhiên", "sat_random", "#56647d") +
+    row("Ắc quy bổ sung · 10 trạm phủ nhiều dân nhất", "bat_people", "#56647d") +
+    `<div class="hdr" style="margin-top:10px"><span>Vị trí đề xuất · nguyên nhân mất kênh chính (kịch bản phát triển)</span></div>` +
+    B.sat10.slice(0, 6).map(id => { const h = by[id]; return `<div class="row c-row"><div><b style="color:#ffd166">◆ ${hamletLabel(h)}</b><div class="why">${fmt(h.pop)} người</div></div>` +
+      `<div class="why">mất kênh &gt; 24 giờ ở ${h.f_c1 >= h.f_c8 ? pct(h.f_c1, 0) + " kịch bản đứt viba" : pct(h.f_c8, 0) + " kịch bản mọi rủi ro"}</div><div style="text-align:right" class="why">${CAUSE[h.cause] || ""}</div></div>`; }).join("") +
+    `<div class="note">Giờ mất kênh khi đứt viba: ${pct(B.causes_c1.chain / 100, 0)} do đứt chuỗi viba, ${pct(B.causes_c1.dead / 100, 0)} do trạm cạn ắc quy. ` +
+    `Ắc quy không sửa được đường viba, nên vệ tinh là dự phòng đúng chỗ. Giả định đầu cuối có nguồn riêng đủ 72 giờ.</div>`;
 }
 
 // video helpers: pick a broadcasting site with a given telemetry source; floating callout card

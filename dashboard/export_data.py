@@ -52,6 +52,43 @@ def hillshade(cfg, root, w_px=1400):
     return w_px, h_px, float(dem.min()), float(dem.max())
 
 
+def backup_block(cmap):
+    """K5 (results/k5): where satellite terminals go, how often each hamlet loses its rescue channel, held-out cuts."""
+    import pandas as pd
+    k5 = ROOT / "results" / "k5"
+    diag = pd.read_csv(k5 / "diagnose_dev.csv")
+    plans = json.loads((k5 / "plans.json").read_text())
+    hold = pd.read_csv(k5 / "runs_k5_holdout.csv")
+    ham, pop, ll = cmap.hamlet, cmap.pop, cmap.lonlat
+    base = cmap.cov.any(axis=0)
+    out = []
+    for h in range(ham.max() + 1):
+        m = (ham == h) & base
+        if not m.any():
+            continue
+        w = pop[m]
+        row = {"id": h, "lon": float((ll[m, 0] * w).sum() / w.sum()), "lat": float((ll[m, 1] * w).sum() / w.sum()),
+               "pop": float(w.sum())}
+        for case, key in (("C1 backhaul", "c1"), ("C8 all", "c8")):
+            g = diag[(diag.case == case) & (diag.hamlet == h)]
+            row["f_" + key] = len(g) / 50
+        g = diag[diag.hamlet == h]
+        tot = g[["dead", "chain", "idle"]].sum()
+        row["cause"] = str(tot.idxmax()) if tot.sum() > 0 else ""
+        out.append(row)
+    ref = hold[hold.plan == "v3 only"].groupby("case").dark_people.mean()
+    cut = lambda kind, plan, K: {c: round(100 * (1 - hold[(hold.kind == kind) & (hold.plan_group == plan) & (hold.K == K)
+                                                          & (hold.case == c)].dark_people.mean() / ref[c]), 1)
+                                 for c in ("C1 backhaul", "C8 all")}
+    return {"hamlets": out, "sat10": plans["SAT|planner|10"],
+            "dark_ref": {c: round(float(v)) for c, v in ref.items()},
+            "cuts": {"sat_planner": cut("SAT", "planner", 10), "sat_populous": cut("SAT", "most-populous", 10),
+                     "sat_random": cut("SAT", "random", 10), "bat_planner": cut("BAT", "planner", 10),
+                     "bat_people": cut("BAT", "most-people", 10)},
+            "causes_c1": {k: round(v, 1) for k, v in (diag[diag.case == "C1 backhaul"][["dead", "chain", "idle"]].sum()
+                                                       / diag[diag.case == "C1 backhaul"][["dead", "chain", "idle"]].sum().sum() * 100).items()}}
+
+
 def main():
     cfg = load_config(ROOT / "sim/configs/baoyen_yagi.yaml")
     root = _repo_root(cfg.path)
@@ -100,6 +137,7 @@ def main():
                "soc": np.round(v3.soc_wh).astype(int).tolist(), "conn": np.round(v3.connected_pop).astype(int).tolist()},
         "b2": {"conn": np.round(b2.connected_pop).astype(int).tolist()},
     }
+    data["backup"] = backup_block(cmap)
     (OUT / "scene.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     ph = lambda r: r.connected_pop.sum() * dt / (r.baseline_pop * scen.horizon_h) * 100
     print(f"v3 {ph(v3):.1f}% people-hours, B2 {ph(b2):.1f}%; terrain {w_px}x{h_px}; "
