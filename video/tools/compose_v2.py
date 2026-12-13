@@ -25,7 +25,8 @@ from timeline import FPS, H, SEGMENTS, TOTAL, VO_DUR, W  # noqa: E402
 
 ROOT = HERE.parent
 BUILD = ROOT / "build"
-FINAL = BUILD / "final_v2"
+VER = "v3"  # 13/12: + k5 (backup plan), r1 folded into r2; v2 frames/mp4 stay as they were
+FINAL = BUILD / f"final_{VER}"
 FFMPEG = "/opt/homebrew/bin/ffmpeg"
 args = sys.argv[1:]
 ONLY = args[args.index("--only") + 1].split(",") if "--only" in args else None
@@ -232,6 +233,9 @@ DASH_CAM = {
     "k3": [(0.0, (0.5, 0.5), 1.0), (0.14, (0.69, 0.40), 1.55), (1.0, (0.69, 0.40), 1.6)],
     "k4": [(0.0, (0.5, 0.5), 1.0), (0.10, (0.69, 0.42), 1.5), (0.55, (0.69, 0.42), 1.55), (0.61, (0.5, 0.5), 1.0),
            (0.72, (0.69, 0.5), 1.5), (1.0, (0.69, 0.5), 1.56)],
+    # k5: whole console, then the map with the 10 sites ("đặt ở đâu"), then the comparison table (the numbers)
+    "k5": [(0.0, (0.5, 0.5), 1.0), (0.09, (0.24, 0.46), 1.3), (0.36, (0.24, 0.46), 1.34), (0.45, (0.73, 0.40), 1.5),
+           (1.0, (0.73, 0.40), 1.55)],
 }
 
 
@@ -309,8 +313,11 @@ def hud(seg, d, img, t, dur):
         return
     if kind == "dash":
         title, prob = {"k3": ("Chức năng 3 · Lớp dữ liệu trạm", "Vấn đề: nhiều trạm cũ không báo được ắc quy"),
-                       "k4": ("Chức năng 4 · Bảng điều hành", "Vấn đề: quyết định cuối cùng phải do con người")}[sid]
+                       "k4": ("Chức năng 4 · Bảng điều hành", "Vấn đề: quyết định cuối cùng phải do con người"),
+                       "k5": ("Chức năng 5 · Dự phòng trước mùa bão", "Vấn đề: nơi đứt hết viba, lịch nào cũng không cứu được")}[sid]
         tag(d, title, t, prob, alpha=0.95)
+        if sid == "k5":
+            sim_badge(d, t, "MÔ PHỎNG · ĐẦU CUỐI VỆ TINH GIẢ ĐỊNH CÓ NGUỒN RIÊNG 72 GIỜ")
         return
     if kind != "3d":
         return
@@ -435,14 +442,14 @@ def audio():
             n += 1
     filters.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,alimiter=limit=0.95,"
                    f"atrim=0:{TOTAL},afade=t=out:st={TOTAL - 2.5}:d=2.5[out]")
-    out = BUILD / "mix_v2.m4a"
+    out = BUILD / f"mix_{VER}.m4a"
     subprocess.run([FFMPEG, "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filters), "-map", "[out]",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(out)], check=True)
     return out
 
 
 def encode(aud):
-    out = ROOT / "TelcoAlive_REVWIC2026_vong1_v2.mp4"
+    out = ROOT / f"TelcoAlive_REVWIC2026_vong1_{VER}.mp4"
     subprocess.run([FFMPEG, "-v", "error", "-y", "-framerate", str(FPS), "-i", str(FINAL / "%05d.jpg"), "-i", str(aud),
                     "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high",
                     "-movflags", "+faststart", "-c:a", "copy", "-shortest", str(out)], check=True)

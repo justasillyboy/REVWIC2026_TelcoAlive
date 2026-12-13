@@ -1,4 +1,4 @@
-"""Single source of truth for the video's cut list (v2, 09/12/2026). Every builder reads times from here.
+"""Single source of truth for the video's cut list (v3, 13/12/2026; v2 09/12 in git history). Every builder reads times from here.
 
 kind:
   card   2D card (HTML motion graphic, captured)
@@ -52,18 +52,18 @@ SEGMENTS = [
                (5.6, 10.5, "nhưng doanh nghiệp khác đã khắc phục được, để đảm bảo thông tin liên lạc cho người dân.")]),
     dict(id="p2", kind="3d", shot="A", vo="p2", dur=vo("p2")),
     dict(id="w1", kind="html", vo="w1", dur=vo("w1")),
-    dict(id="w2", kind="html", vo="w2", dur=vo("w2") + 0.2),
+    dict(id="w2", kind="html", vo="w2", dur=vo("w2")),
     dict(id="s1", kind="3d", shot="B", vo="s1", dur=vo("s1")),
     dict(id="s2", kind="3d", shot="C", vo="s2", dur=vo("s2") + 0.3),
     dict(id="k1", kind="3d", shot="D", vo="k1", dur=vo("k1") + 0.2),
     dict(id="k2", kind="3d", shot="E", vo="k2", dur=vo("k2") + 0.2),
     dict(id="k2b", kind="tower", vo="k2b", dur=vo("k2b") + 0.3),  # old tower shot F, then the HTML relay chart
-    dict(id="k3", kind="dash", vo="k3", dur=vo("k3") + 0.3),
-    dict(id="k4", kind="dash", vo="k4", dur=vo("k4") + 0.5),
-    dict(id="r1", kind="html", vo="r1", dur=vo("r1")),
+    dict(id="k3", kind="dash", vo="k3", dur=vo("k3") + 0.2),
+    dict(id="k4", kind="dash", vo="k4", dur=vo("k4") + 0.2),
+    dict(id="k5", kind="dash", vo="k5", dur=vo("k5") + 0.3),  # dashboard "Dự phòng" view, results/k5 held-out
     dict(id="r2", kind="html", vo="r2", dur=vo("r2") + 0.3),
     dict(id="e1", kind="3d", shot="H", vo="e1", dur=vo("e1") + vo("e2") + 0.55),
-    dict(id="credits", kind="html", dur=3.8),
+    dict(id="credits", kind="html", dur=3.2),
 ]
 
 # 3D shots are rendered against these lengths (09/12); a voice line that grows past its shot is an error.

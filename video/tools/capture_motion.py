@@ -28,6 +28,7 @@ DASH = {
                callout=(0.76, "<div class='c-k'>Không biết ắc quy thật</div><div class='c-v'>+8.155 người</div>"
                               "<div class='c-s'>bị cô lập quá 24 giờ · tệ hơn ở 50/50 kịch bản</div>")),
     "k4": dict(parts=[(0.0, "ops", None, 5.0, 7.0), (0.58, "commune", None, 19.5, 22.0)], callout=None),
+    "k5": dict(parts=[(0.0, "backup", None, 30.0, 30.0)], callout=None),  # static view; the compose camera moves
 }
 
 

@@ -1,5 +1,7 @@
 # Kịch bản video vòng 1: TelcoAlive (150 giây)
 
+> **Bản nháp cũ, không còn dùng.** Lời đọc và dòng thời gian thật của video (bản 3, 13/12/2026) nằm ở `video/tools/narration.py` và `video/tools/timeline.py`; xem `video/README.md`. Một số con số dưới đây (ví dụ "3% dân-giờ") là của mô hình vòng 1 trước khi có viba.
+
 Giọng đọc: tiếng Việt, chậm và rõ. Phụ đề trên mọi cảnh. Nhạc nền nhẹ.
 
 | Thời gian | Hình ảnh | Lời đọc |
