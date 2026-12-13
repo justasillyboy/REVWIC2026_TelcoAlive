@@ -289,8 +289,9 @@ function drawBackup(g) {
 function backupView() {
   const B = D.backup, c = B.cuts, by = Object.fromEntries(B.hamlets.map(h => [h.id, h]));
   const bar = (v, col) => `<div class="bar"><i style="width:${Math.max(v, 0).toFixed(0)}%;background:${col}"></i></div>`;
-  const row = (t, k, col) => `<div class="row c-row"><div><b>${t}</b></div>${bar(c[k]["C1 backhaul"], col)}<div style="text-align:right">` +
-    `<b>${pct(c[k]["C1 backhaul"] / 100, 0)}</b> đứt viba · <b>${pct(c[k]["C8 all"] / 100, 0)}</b> mọi rủi ro</div></div>`;
+  const row = (t, k, col) => `<div class="row k-row"><div><b>${t}</b></div>` +
+    `<div class="k-bars">${bar(c[k]["C1 backhaul"], col)}${bar(c[k]["C8 all"], col)}</div>` +
+    `<div class="k-val"><b>${pct(c[k]["C1 backhaul"] / 100, 0)}</b> đứt viba<br><b>${pct(c[k]["C8 all"] / 100, 0)}</b> mọi rủi ro</div></div>`;
   $("panel").innerHTML =
     `<div class="hdr"><span>Kế hoạch dự phòng trước mùa bão (K5) · 10 đầu cuối vệ tinh</span><span class="tag warn">50 kịch bản giữ riêng</span></div>` +
     `<div class="note" style="margin-top:0">Giảm số người ở thôn mất <b>kênh cứu hộ</b> quá 24 giờ (không còn máy nào gọi được), so với chỉ lập lịch. ` +
