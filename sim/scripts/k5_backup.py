@@ -30,6 +30,12 @@ dark hours 42 % chain breaks, 21 % dead batteries, 38 % sites idle by the pacing
       because chain breaks dominate and a battery cannot fix a broken microwave link.
   Q5. Held-out signs equal dev signs.
 
+Development log (dev seeds only, before the held-out run):
+  - Planner v1 ranked by the absolute mean over C1 and C8. C8's dark people are ~13x C1's, so
+    v1 spent every unit on C8's large hamlets: C1 cut 0 % at K = 3 and 5 (single-site 33 % at K = 5).
+    Changed to v2: each case weighs equally (score = share of that case's expected dark people,
+    summed over cases), for SAT and BAT. Predictions Q1-Q5 unchanged.
+
 Usage: cd sim && .venv/bin/python scripts/k5_backup.py {plan|holdout}
 """
 from __future__ import annotations
@@ -106,8 +112,13 @@ def make_plans(base_dev, w, parent, rng):
     ham, pop = w.cmap.hamlet, w.cmap.pop
     nh = ham.max() + 1
     hpop = np.bincount(ham, weights=pop * w.cmap.cov.any(axis=0), minlength=nh)
-    n_dark = sum(b["dark"].astype(float) for b in base_dev) / len(base_dev)  # mean over seeds and both cases
-    exp_people = n_dark * hpop
+    # Each case counts equally: a hamlet's score is its share of that case's expected dark people,
+    # summed over cases (planner v2, see the development log in the docstring).
+    exp_people = np.zeros(nh)
+    for case in CASES:
+        bs = [b for b in base_dev if b["case"] == case]
+        e = sum(b["dark"].astype(float) for b in bs) / len(bs) * hpop
+        exp_people += e / max(e.sum(), 1e-9)
     cellh = np.zeros((pop.size, nh))
     cellh[np.arange(pop.size), ham] = 1.0
     cover_h = (w.cmap.cov.astype(float) @ cellh) > 0  # site x hamlet
