@@ -14,6 +14,9 @@ hata_env: suburban
 ue_height_m: 1.5
 default_site_height_m: 30
 relay_w: 150
+emergency_load: 0.05
+nr_lean_sleep: micro
+nr_mimo_factor: 1.0
 sources:
   lte_sector_w: "Giả định (một sóng mang LTE băng thấp, tải thấp); phân tích độ nhạy 150/400 W"
   nr_aau_w_full: "Huawei qua Fierce Network: AAU 64T64R tối đa ~1-1,4 kW; lấy cận dưới"
@@ -30,3 +33,6 @@ sources:
   ue_height_m: "Chuẩn mô hình Hata"
   default_site_height_m: "Giả định khi OpenCelliD không có chiều cao"
   relay_w: "Giả định chế độ chỉ chuyển tiếp: tắt vô tuyến, giữ viba (IDU + ODU ~60-100 W) + điều khiển + tổn hao chỉnh lưu; độ nhạy 100/300 W"
+  emergency_load: "Giả định: thoại/nhắn tin khẩn cấp chiếm 5% thời gian phát; độ nhạy 2/10%"
+  nr_lean_sleep: "3GPP TR 38.864 v18.1.0 Bảng 5.1-3/5.1-4: mặc định chỉ ngủ vi mô (thận trọng); ngủ nhẹ nếu thiết bị hỗ trợ (độ nhạy)"
+  nr_mimo_factor: "Giả định: NR700 4T4R (dự án VNPT 2026) so với LTE900 2T2R; độ nhạy 1,3"

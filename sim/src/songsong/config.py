@@ -27,6 +27,10 @@ class PowerParams:
     default_site_height_m: float
     sources: dict[str, str] = field(default_factory=dict)
     relay_w: float = 150.0  # RELAY mode: microwave IDU/ODU + controller + rectifier loss
+    # NR_LEAN mode (v4, nrlean.py): emergency load, sleep depth the vendor supports, 4T4R vs 2T2R factor
+    emergency_load: float = 0.05
+    nr_lean_sleep: str = "micro"
+    nr_mimo_factor: float = 1.0
 
 
 @dataclass(frozen=True)

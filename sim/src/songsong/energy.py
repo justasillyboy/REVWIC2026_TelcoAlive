@@ -18,6 +18,12 @@ def site_power_w(site: Site, mode: Mode, p: PowerParams) -> float:
         return 0.0
     if mode == Mode.RELAY:
         return p.relay_w
+    if mode == Mode.NR_LEAN:
+        from songsong.nrlean import nr_lean_ratio
+        if not site.has_nr700:
+            return float("nan")  # not available; the simulator refuses it
+        ratio = nr_lean_ratio(p.emergency_load, p.nr_lean_sleep) * p.nr_mimo_factor
+        return p.site_overhead_w + p.sectors_per_site * p.lte_sector_w * ratio
     lte_carriers = max(1, sum(layer.startswith("LTE") for layer in site.layers))
     if mode == Mode.COVERAGE_ONLY:
         return p.site_overhead_w + p.sectors_per_site * p.lte_sector_w

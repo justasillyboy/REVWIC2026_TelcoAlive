@@ -60,3 +60,18 @@ def test_battery_discharges_linearly_when_above_floor():
 def test_zero_power_keeps_site_alive_at_floor():
     soc, alive = step_battery(np.array([2880.0]), np.array([0.0]), 0.25, np.array([2880.0]))
     assert alive[0] and soc[0] == 2880.0
+
+
+SITE_NR700 = Site("d", "VNPT", 104.3, 22.2, 30, ("LTE900", "NR700"), False, True)
+
+
+def test_nr_lean_cheaper_than_lte_coverage():
+    from songsong.nrlean import nr_lean_ratio
+    w = site_power_w(SITE_NR700, Mode.NR_LEAN, P)
+    assert w == pytest.approx(300 + 3 * 250 * nr_lean_ratio(P.emergency_load, P.nr_lean_sleep))
+    assert w < site_power_w(SITE_NR700, Mode.COVERAGE_ONLY, P)
+
+
+def test_nr_lean_unavailable_without_nr700():
+    import math
+    assert math.isnan(site_power_w(SITE_LTE, Mode.NR_LEAN, P))
