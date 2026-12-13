@@ -115,11 +115,11 @@ def tag(d, s, t, sub=None, x=48, y=40, color=CYAN, right=False, alpha=0.62):
         text(d, (x + 22, y + 58), sub, 23, "med", GREY, a)
 
 
-def sim_badge(d, t, s="MÔ PHỎNG · TRẠM TỔNG HỢP"):
+def sim_badge(d, t, s="MÔ PHỎNG · TRẠM TỔNG HỢP", fill_a=150):
     a = fade(t, 0.3)
     f = font(19, "bold")
     w_ = f.getlength(s) + 30
-    d.rounded_rectangle((W - 48 - w_, 44, W - 48, 82), 7, outline=AMBER + (int(200 * a),), width=2, fill=(7, 13, 24, int(150 * a)))
+    d.rounded_rectangle((W - 48 - w_, 44, W - 48, 82), 7, outline=AMBER + (int(200 * a),), width=2, fill=(7, 13, 24, int(fill_a * a)))
     text(d, (W - 48 - w_ / 2, 52), s, 19, "bold", AMBER, a, "ma", shadow=False)
 
 
@@ -234,8 +234,8 @@ DASH_CAM = {
     "k4": [(0.0, (0.5, 0.5), 1.0), (0.10, (0.69, 0.42), 1.5), (0.55, (0.69, 0.42), 1.55), (0.61, (0.5, 0.5), 1.0),
            (0.72, (0.69, 0.5), 1.5), (1.0, (0.69, 0.5), 1.56)],
     # k5: whole console, then the map with the 10 sites ("đặt ở đâu"), then the comparison table (the numbers)
-    "k5": [(0.0, (0.5, 0.5), 1.0), (0.09, (0.24, 0.46), 1.3), (0.36, (0.24, 0.46), 1.34), (0.45, (0.73, 0.40), 1.5),
-           (1.0, (0.73, 0.40), 1.55)],
+    "k5": [(0.0, (0.5, 0.5), 1.0), (0.09, (0.24, 0.46), 1.3), (0.36, (0.24, 0.46), 1.34), (0.45, (0.73, 0.50), 1.6),
+           (1.0, (0.73, 0.50), 1.64)],  # table framed below the KPI row (those KPIs are one outage replay, not K5)
 }
 
 
@@ -317,7 +317,7 @@ def hud(seg, d, img, t, dur):
                        "k5": ("Chức năng 5 · Dự phòng trước mùa bão", "Vấn đề: nơi đứt hết viba, lịch nào cũng không cứu được")}[sid]
         tag(d, title, t, prob, alpha=0.95)
         if sid == "k5":
-            sim_badge(d, t, "MÔ PHỎNG · ĐẦU CUỐI VỆ TINH GIẢ ĐỊNH CÓ NGUỒN RIÊNG 72 GIỜ")
+            sim_badge(d, t, "MÔ PHỎNG · ĐẦU CUỐI VỆ TINH GIẢ ĐỊNH CÓ NGUỒN RIÊNG 72 GIỜ", fill_a=240)
         return
     if kind != "3d":
         return
