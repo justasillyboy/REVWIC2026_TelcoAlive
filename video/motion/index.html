@@ -57,7 +57,7 @@ SCENES.title = {
     h("div", "bgglow");
     this.k = h("div", "abs kicker fade", "REV WIC 2026 · Chủ đề 5G", "left:160px;top:330px");
     this.t = h("h1", "abs fade", "TelcoAlive", "left:150px;top:370px");
-    this.s = h("div", "abs mid mute fade", "Giữ sóng cho vùng thiên tai khi điện lưới bị cắt", "left:160px;top:520px");
+    this.s = h("div", "abs mid mute fade", "Giữ sóng cứu hộ cho vùng núi khi thiên tai mất điện", "left:160px;top:520px");
     this.l = h("div", "abs", "", "left:160px;top:610px;height:4px;width:0;background:var(--cyan);border-radius:2px");
   },
   frame(t) { op(this.k, io(t, 0.1)); op(this.t, io(t, 0.25, 0.6)); op(this.s, io(t, 0.6)); this.l.style.width = 520 * io(t, 0.8, 1.0) + "px"; },
@@ -69,7 +69,7 @@ SCENES.w1 = {
     h("div", "bgglow");
     this.k = h("div", "abs kicker fade", "TelcoAlive là gì", "left:160px;top:200px");
     this.a = h("div", "abs big fade", "Bộ điều phối <span style='color:var(--cyan)'>trung lập</span><br>cho cả ba nhà mạng", "left:160px;top:250px;width:1000px");
-    this.b = h("div", "abs mid mute fade", "khi thiên tai cắt điện lưới", "left:160px;top:430px");
+    this.b = h("div", "abs mid mute fade", "khi thiên tai làm mất điện", "left:160px;top:430px");
     this.c = h("div", "abs mid fade", "Mục tiêu: <b style='color:var(--amber)'>nhiều người nhất</b> còn gọi được cứu hộ,<br>cho tới khi điện về", "left:160px;top:560px;width:1000px");
     // three operators feeding one coordinator
     const svg = `<svg width="560" height="610" viewBox="0 0 560 610">
@@ -123,7 +123,7 @@ SCENES.k2b = {  // capacity layers and relay-only, numbers from sim/configs/powe
     h("div", "bgglow");
     h("div", "sim", "MÔ HÌNH CÔNG SUẤT · GIẢ ĐỊNH CÓ NGUỒN");
     this.k = h("div", "abs kicker fade", "Điều khiển theo lớp qua O-RAN", "left:160px;top:120px");
-    this.r = h("div", "abs big fade", "Trạm 5G tốn điện gấp <span style='color:var(--amber)'>2,5–3,5 lần</span> trạm 4G", "left:160px;top:170px;width:1600px");
+    this.r = h("div", "abs big fade", "Trạm 5G tốn điện gấp <span style='color:var(--amber)'>2,5-3,5 lần</span> trạm 4G", "left:160px;top:170px;width:1600px");
     // power bars: one site, three modes (W): full 4G+5G 4800, coverage-only 1050, relay-only 150
     this.rows = [
       ["Đầy đủ: 5G + 4G băng cao + 4G băng thấp", 4800, "#8b9ab3"],
@@ -144,13 +144,13 @@ SCENES.k2b = {  // capacity layers and relay-only, numbers from sim/configs/powe
       <polygon points="520,170 530,152 550,152 560,170 550,188 530,188" fill="#38d5ff"/>
       <text x="540" y="225" fill="#e6edf7" font-size="20" text-anchor="middle">trạm phía sau</text>
       <text x="540" y="250" fill="#ffc24a" font-size="18" text-anchor="middle">vẫn phát cho dân</text>
-      <circle cx="540" cy="170" r="70" fill="none" stroke="#ffc24a" stroke-opacity=".35" stroke-width="3"/></svg>`;
-    this.ch = h("div", "abs fade", chain, "left:1130px;top:470px;transform-origin:0 0");
+      <circle cx="540" cy="170" r="34" fill="none" stroke="#ffc24a" stroke-opacity=".35" stroke-width="3"/></svg>`;
+    this.ch = h("div", "abs fade", chain, "left:1060px;top:470px;transform-origin:0 0");
   },
   frame(t) {
     const d = this.dur, maxW = 900;
     op(this.k, io(t, 0.1)); op(this.r, io(t, 0.3));
-    const at = [d * 0.2, d * 0.42, d * 0.7];
+    const at = [d * 0.07, d * 0.42, d * 0.7];  // voice: "Trạm 5G tốn điện", "chỉ giữ một sóng 4G", "nó tắt vô tuyến"
     this.rows.forEach((r, i) => {
       op(r.lab, io(t, at[i]));
       const w = r.w / 4800 * maxW * io(t, at[i] + 0.2, 0.8);
@@ -187,7 +187,7 @@ SCENES.r2 = {
   build(dur) {
     this.dur = dur;
     h("div", "bgglow");
-    h("div", "sim", "KẾT QUẢ MÔ PHỎNG · SEED 101–150");
+    h("div", "sim", "KẾT QUẢ MÔ PHỎNG · SEED 101-150");
     this.k = h("div", "abs kicker fade", "Dân-giờ có liên lạc so với luân phiên bằng tay · 50 kịch bản giữ riêng mỗi tình huống, chạy một lần", "left:160px;top:110px");
     this.a = h("div", "abs big fade", "Hơn ở <span style='color:var(--cyan)'>9/9 tình huống</span>, ở từng kịch bản (50/50)", "left:160px;top:160px;width:1700px");
     const X0 = 760, maxW = 900, mx = 22;
@@ -196,9 +196,23 @@ SCENES.r2 = {
       val: h("div", "val fade", fmt(v), `top:${305 + i * 66}px;font-size:26px`)}));
     this.X0 = X0; this.maxW = maxW; this.mx = mx;
     h("div", "abs", "", `left:${X0}px;top:290px;width:2px;height:600px;background:#56647d`);
+    // everything so far goes out of focus when the voice reaches "Khi đứt viba"; the C1 isolation result replaces it
+    this.chart = document.createElement("div"); this.chart.style.cssText = "position:absolute;inset:0";
+    [...S.children].filter(e => e.className !== "bgglow" && e.className !== "sim").forEach(e => this.chart.appendChild(e));
+    S.appendChild(this.chart);
+    // results/stress/README.md, C1, people dark > 24 h: B2 46.013, v3 18.573 (-59,6%)
+    this.hk = h("div", "abs kicker fade", "Số người bị cô lập quá 24 giờ · khi đứt viba", "left:0;width:1920px;top:210px;text-align:center;font-size:28px");
+    this.hn = h("div", "abs fade", "-60%", "left:0;width:1920px;top:250px;text-align:center;font-size:330px;line-height:1.1;font-weight:850;letter-spacing:-8px;color:var(--cyan)");
+    this.hs = h("div", "abs mid fade", "<b style='color:var(--amber)'>46.013</b> xuống <b style='color:var(--cyan)'>18.573</b> người bị cô lập quá 24 giờ, khi đứt viba,<br>" +
+      "<span class='mute'>so với luân phiên bằng tay (trung bình 50 kịch bản giữ riêng)</span>", "left:0;width:1920px;top:660px;text-align:center");
   },
+  HIT: 5.76,  // s into the segment where the voice says "Khi đứt viba" (VO_DELAY + onset in assets/vo/r2.mp3)
   frame(t) {
-    op(this.k, io(t, 0.1)); op(this.a, io(t, 0.3));
+    const v = io(t, this.HIT - 0.15, 0.5);
+    this.chart.style.opacity = 1 - 0.86 * v; this.chart.style.filter = v > 0 ? `blur(${14 * v}px)` : "none";
+    op(this.hk, io(t, this.HIT + 0.15)); op(this.hn, io(t, this.HIT + 0.15, 0.6)); op(this.hs, io(t, this.HIT + 0.9));
+    this.hn.style.transform += ` scale(${1 + 0.05 * clamp((t - this.HIT) / (this.dur - this.HIT))})`;  // slow push, so the end is not a still
+    op(this.k, io(t, 0.1) * (1 - v), 0); op(this.a, io(t, 0.3) * (1 - v), 0);
     this.rows.forEach((r, i) => {
       const a = 0.8 + i * 0.22; op(r.lab, io(t, a, 0.4), 0);
       const w = r.v / this.mx * this.maxW * io(t, a + 0.1, 0.7);

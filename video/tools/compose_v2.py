@@ -1,4 +1,4 @@
-"""Compose the TelcoAlive round-1 video, v2: base frames + subtitles/HUD + audio -> MP4.
+"""Compose the TelcoAlive round-1 video, v2 pipeline (current cut: VER below): base frames + subtitles/HUD + audio -> MP4.
 
 Run with the sim venv (PIL, numpy):  sim/.venv/bin/python video/tools/compose_v2.py [--only k1,r2] [--skip-audio]
 Inputs:
@@ -25,7 +25,7 @@ from timeline import FPS, H, SEGMENTS, TOTAL, VO_DUR, W  # noqa: E402
 
 ROOT = HERE.parent
 BUILD = ROOT / "build"
-VER = "v3"  # 13/12: + k5 (backup plan), r1 folded into r2; v2 frames/mp4 stay as they were
+VER = "v4"  # 22/12: r2 with the C1 isolation result, k2b all HTML, dashboard in its own band; v3 frames/mp4 stay as they were
 FINAL = BUILD / f"final_{VER}"
 FFMPEG = "/opt/homebrew/bin/ffmpeg"
 args = sys.argv[1:]
@@ -92,8 +92,8 @@ def wrap(s, size, face, maxw):
     return lines + ([cur] if cur else [])
 
 
-def subtitle(d, s, a, bottom):
-    lines = wrap(s, 38, "demi", 1500)
+def subtitle(d, s, a, bottom, maxw=1500):
+    lines = wrap(s, 38, "demi", maxw)
     f, lh = font(38, "demi"), 52
     y0 = H - bottom - lh * len(lines)
     wmax = max(f.getlength(x) for x in lines)
@@ -141,6 +141,10 @@ def legend(d, items, x, y, a, size=24):
 
 
 # ----------------------------------------------------------------------------- subtitles
+# measured sentence starts in the voice file (s, ffmpeg silencedetect), where splitting by text length runs 0.5-1.3 s early
+SUB_AT = {"k1": [4.2, 7.3], "k2": [4.3, 8.1], "k2b": [4.56, 9.07], "k3": [3.45, 8.75]}
+
+
 def vo_subs(key, t_off):
     s = VO_TEXT[key]
     parts, cur = [], ""
@@ -169,6 +173,10 @@ def vo_subs(key, t_off):
             merged[-1] += " " + p
         else:
             merged.append(p)
+    if key in SUB_AT:
+        cuts = [t_off] + [t_off + x for x in SUB_AT[key]] + [t_off + VO_DUR[key] - 0.1]
+        assert len(cuts) == len(merged) + 1, key
+        return [(cuts[n], cuts[n + 1], p) for n, p in enumerate(merged)]
     dur, tot, out, t = VO_DUR[key] - 0.1, sum(len(p) for p in merged), [], t_off
     for p in merged:
         dt = dur * len(p) / tot
@@ -199,16 +207,6 @@ def base_frame(seg, i):
         if not p.exists():  # tolerate a frame or two of drift
             p = sorted(d_.glob("f_*.jpg"))[-1]
         return Image.open(p).convert("RGB")
-    if k == "tower":
-        t, (t2, t3) = i / FPS, tower_beats()
-        web = Image.open(BUILD / "web" / "k2b" / f"f_{min(i + 1, len(list((BUILD / 'web' / 'k2b').glob('f_*.jpg')))):05d}.jpg").convert("RGB")
-        if t >= t3 + 0.3:
-            return web
-        fl = sorted((BUILD / "frames" / "F").glob("f_*.jpg"))
-        j = int(round((t + TOWER_SWITCH - (t2 + 1.6)) * FPS))
-        tower = Image.open(fl[min(max(j, 0), len(fl) - 1)]).convert("RGB")
-        a = ease((t - t3) / 0.3) if t >= t3 else 0.0
-        return Image.blend(tower, web, a) if a > 0 else tower
     d_ = BUILD / "web" / seg["id"]
     p = d_ / f"f_{i + 1:05d}.jpg"
     if not p.exists():
@@ -219,38 +217,41 @@ def base_frame(seg, i):
     return img
 
 
-TOWER_SWITCH = 8.0  # old shot F (blender_scene.py): the 5G rings stop 8.0 s into the shot
-
-
-def tower_beats():
-    """Start times of the 2nd and 3rd subtitle chunks of k2b: "Qua giao diện mở O-RAN…" and "Ở trạm trung chuyển…"."""
-    ch = vo_subs("k2b", VO_DELAY)
-    return ch[1][0], ch[2][0]
-
-
-# dashboard camera: keyframes (segment fraction, (centre x, centre y) as fraction of the page, zoom)
+# dashboard segments: tag band on top, subtitle band at the bottom, the dashboard only in between, so no text covers text
+DASH_Y0, DASH_Y1, DASH_BG = 132, 912, (7, 13, 24)
+FULL = (960, 540, W * 1080 / (DASH_Y1 - DASH_Y0))  # whole 1920x1080 page, side margins in the page colour
+# camera keyframes: (segment fraction, (centre x, centre y, width) of the window in page px); the window edges sit on
+# card / row borders of the dashboard so no line of text is cut in half
 DASH_CAM = {
-    "k3": [(0.0, (0.5, 0.5), 1.0), (0.14, (0.69, 0.40), 1.55), (1.0, (0.69, 0.40), 1.6)],
-    "k4": [(0.0, (0.5, 0.5), 1.0), (0.10, (0.69, 0.42), 1.5), (0.55, (0.69, 0.42), 1.55), (0.61, (0.5, 0.5), 1.0),
-           (0.72, (0.69, 0.5), 1.5), (1.0, (0.69, 0.5), 1.56)],
-    # k5: whole console, then the map with the 10 sites ("đặt ở đâu"), then the comparison table (the numbers)
-    "k5": [(0.0, (0.5, 0.5), 1.0), (0.09, (0.24, 0.46), 1.3), (0.36, (0.24, 0.46), 1.34), (0.45, (0.73, 0.50), 1.6),
-           (1.0, (0.73, 0.50), 1.64)],  # table framed below the KPI row (those KPIs are one outage replay, not K5)
+    "k3": [(0.0, FULL), (0.05, FULL), (0.16, (1335, 487, 1170)), (1.0, (1350, 487, 1140))],
+    "k4": [(0.0, FULL), (0.04, FULL), (0.14, (1289, 511, 1262)), (0.41, (1297, 511, 1246)), (0.47, FULL), (0.50, FULL),
+           (0.61, (1312, 504.5, 1216)), (1.0, (1320, 504.5, 1200))],
+    # k5: whole console, then map + table ("đặt ở đâu"), then the comparison table (the numbers)
+    "k5": [(0.0, FULL), (0.05, FULL), (0.15, (960, 478.5, 2020)), (0.36, (960, 478.5, 2020)), (0.46, (1360, 361, 1120)),
+           (1.0, (1368, 361, 1104))],
 }
 
 
 def dash_camera(img, sid, u):
     keys = DASH_CAM[sid]
     j = max(n for n, kf in enumerate(keys) if kf[0] <= u)
-    (a, c0, z0), (b, c1, z1) = keys[j], keys[min(j + 1, len(keys) - 1)]
+    (a, c0), (b, c1) = keys[j], keys[min(j + 1, len(keys) - 1)]
     v = ease((u - a) / (b - a)) if b > a else 1.0
-    cx, cy = c0[0] + (c1[0] - c0[0]) * v, c0[1] + (c1[1] - c0[1]) * v
-    z = z0 + (z1 - z0) * v
-    Wi, Hi = img.size
-    w_, h_ = Wi / z, Hi / z
-    x0 = min(max(cx * Wi - w_ / 2, 0), Wi - w_)
-    y0 = min(max(cy * Hi - h_ / 2, 0), Hi - h_)
-    return img.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + w_, y0 + h_))
+    cx, cy, w_ = (p + (q - p) * v for p, q in zip(c0, c1))
+    h_ = w_ * (DASH_Y1 - DASH_Y0) / W
+    s, pad = img.size[0] / W, 400  # page px margin left and right, for windows wider than the page
+    if cx - w_ / 2 < 0 or cx + w_ / 2 > W:
+        wide = Image.new("RGB", (img.size[0] + int(2 * pad * s), img.size[1]), DASH_BG)
+        wide.paste(img, (int(pad * s), 0))
+        img, cx = wide, cx + pad
+    y0 = min(max(cy - h_ / 2, 0), H - h_)
+    win = img.resize((W, DASH_Y1 - DASH_Y0), Image.LANCZOS, box=((cx - w_ / 2) * s, y0 * s, (cx + w_ / 2) * s, (y0 + h_) * s))
+    out = Image.new("RGB", (W, H), DASH_BG)
+    out.paste(win, (0, DASH_Y0))
+    d = ImageDraw.Draw(out)
+    for y in (DASH_Y0 - 1, DASH_Y1):
+        d.line((0, y, W, y), fill=(30, 43, 66), width=1)
+    return out
 
 
 def make_vignette():
@@ -276,14 +277,12 @@ def rain(img, t, strength=1.0):
 
 
 # ----------------------------------------------------------------------------- HUD
-def clock(d, t, hour, pct, pct_b2=None):
+def clock(d, t, hour, pct):
     a = fade(t, 0.3)
-    panel(d, (W - 400, 100, W - 48, 250 if pct_b2 is not None else 210), 0.62 * a, 12)
+    panel(d, (W - 400, 100, W - 48, 210), 0.62 * a, 12)
     text(d, (W - 376, 112), f"Giờ {int(hour):02d}:{int((hour % 1) * 60):02d} sau mất điện", 23, "med", GREY, a)
     text(d, (W - 376, 140), f"{vn(100 * pct, 1)}%", 48, "bold", AMBER, a)
     text(d, (W - 220, 160), "dân còn sóng", 23, "med", WHITE, a)
-    if pct_b2 is not None:  # cumulative people-hours vs manual rotation up to this hour (the fair comparison)
-        text(d, (W - 376, 210), f"Dân-giờ cộng dồn so với làm tay: {'+' if pct_b2 >= 0 else '−'}{vn(abs(100 * pct_b2), 1)}%", 21, "med", GREY, a)
 
 
 def hud(seg, d, img, t, dur):
@@ -291,33 +290,15 @@ def hud(seg, d, img, t, dur):
     if kind in ("vtv", "vtvvo"):
         tag(d, "Nguồn: " + seg["source"], t, "Kênh YouTube VTV24 · trích đoạn có ghi nguồn", color=RED, right=True)
         return
-    if kind == "tower":
-        t2, t3 = tower_beats()
-        if t < t3:
-            a = fade(t, 0.15) * (1 - fade(t, t3 - 0.2, 0.3))
-            tag(d, "Chức năng 2 · Điều khiển theo lớp qua O-RAN", t, "Trong mỗi trạm được bật")
-            off = fade(t, t2 + 1.6, 0.8)
-            x0, y0 = W - 620, 120
-            panel(d, (x0, y0, W - 48, y0 + 250), 0.66 * a, 12)
-            text(d, (x0 + 24, y0 + 16), "Công suất một trạm 3 sector (mô hình)", 24, "demi", GREY, a)
-            wfull, wcov = 4800, 1050
-            w_ = wfull + (wcov - wfull) * off
-            bw = 500 * w_ / wfull
-            d.rounded_rectangle((x0 + 24, y0 + 62, x0 + 24 + bw, y0 + 100), 6, fill=(255, 120, 200, int(255 * a)) if off < 0.5 else CYAN + (int(255 * a),))
-            text(d, (x0 + 24, y0 + 110), f"{vn(w_)} W", 44, "bold", WHITE, a)
-            lbl = "5G + 4G băng cao + 4G băng thấp" if off < 0.5 else "Chỉ giữ 4G băng thấp cho cuộc gọi"
-            text(d, (x0 + 24, y0 + 170), lbl, 24, "med", WHITE, a)
-            if off > 0:
-                text(d, (x0 + 24, y0 + 204), "Lệnh O-RAN: tắt 5G và 4G băng cao", 23, "demi", AMBER, a * off)
-            sim_badge(d, t, "MÔ HÌNH CÔNG SUẤT · GIẢ ĐỊNH CÓ NGUỒN")
-        return
     if kind == "dash":
         title, prob = {"k3": ("Chức năng 3 · Lớp dữ liệu trạm", "Vấn đề: nhiều trạm cũ không báo được ắc quy"),
                        "k4": ("Chức năng 4 · Bảng điều hành", "Vấn đề: quyết định cuối cùng phải do con người"),
                        "k5": ("Chức năng 5 · Dự phòng trước mùa bão", "Vấn đề: nơi đứt hết viba, lịch nào cũng không cứu được")}[sid]
-        tag(d, title, t, prob, alpha=0.95)
+        tag(d, title, t, prob, y=20, alpha=0.95)
         if sid == "k5":
             sim_badge(d, t, "MÔ PHỎNG · ĐẦU CUỐI VỆ TINH GIẢ ĐỊNH CÓ NGUỒN RIÊNG 72 GIỜ", fill_a=240)
+        else:
+            sim_badge(d, t, fill_a=240)  # the page's own badge leaves the picture when the camera moves in
         return
     if kind != "3d":
         return
@@ -329,7 +310,7 @@ def hud(seg, d, img, t, dur):
         h0, h1 = SHOT_HOURS["A"]
         hr = h0 + (h1 - h0) * u
         st = min(int(hr / 0.25), len(D["t_h"]) - 1)
-        tag(d, "Luân phiên bằng tay hôm nay", t, "Mỗi mạng phát 6 giờ, các mạng khác roaming sang")
+        tag(d, "Mô hình luân phiên bằng tay", t, "Giả định mỗi mạng phát 6 giờ, các mạng khác roaming sang")
         clock(d, t, hr, D["b2_pop"][st] / BP)
         legend(d, [(AMBER, "Dân còn sóng"), (RED, "Dân mất sóng")], 48, 160, fade(t, 0.6))
     elif shot == "B":
@@ -348,7 +329,7 @@ def hud(seg, d, img, t, dur):
         hr = h0 + (h1 - h0) * u
         st = min(int(hr / 0.25), len(D["t_h"]) - 1)
         tag(d, "Chức năng 2 · Lập lịch lại mỗi 15 phút", t, "Vấn đề: ắc quy có hạn, không biết khi nào có điện")
-        clock(d, t, hr, D["v3_pop"][st] / BP, D["v3_pop"][:st + 1].sum() / max(D["b2_pop"][:st + 1].sum(), 1) - 1)
+        clock(d, t, hr, D["v3_pop"][st] / BP)
         legend(d, [(CYAN, "Trạm phát · chỉ 4G băng thấp", "hex"), (VIOLET, "Chỉ chuyển tiếp viba", "hex"),
                    (WHITE, "Đã có điện lưới / máy phát", "hex"), ((70, 80, 100), "Tắt để giữ ắc quy", "hex")], 48, 160, fade(t, 0.6))
     elif shot == "H":
@@ -382,10 +363,10 @@ def render_segment(si):
         hud(seg, d, img, t, seg["dur"])
         for s0, s1, s in subs:
             if s0 <= t < s1:
-                subtitle(d, s, min(1.0, (t - s0) / 0.12, (s1 - t) / 0.12 + 0.3), 240 if k in ("vtv", "vtvvo") else 46)
+                subtitle(d, s, min(1.0, (t - s0) / 0.12, (s1 - t) / 0.12 + 0.3), 240 if k in ("vtv", "vtvvo") else 46, 1700 if k == "dash" else 1500)
         img.alpha_composite(lay)
         edge = min(i, n - 1 - i)
-        if edge < 5 and k in ("vtv", "vtvvo", "3d", "tower") and seg["id"] != "title":
+        if edge < 5 and k in ("vtv", "vtvvo", "3d") and seg["id"] != "title":
             img = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), img, 0.3 + 0.7 * edge / 5)
         img.convert("RGB").save(FINAL / f"{g0 + i + 1:05d}.jpg", quality=93)
     return seg["id"], n

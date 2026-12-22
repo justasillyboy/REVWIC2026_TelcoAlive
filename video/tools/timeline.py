@@ -1,4 +1,4 @@
-"""Single source of truth for the video's cut list (v3, 13/12/2026; v2 09/12 in git history). Every builder reads times from here.
+"""Single source of truth for the video's cut list (v4, 22/12/2026; v3 13/12, v2 09/12 in git history). Every builder reads times from here.
 
 kind:
   card   2D card (HTML motion graphic, captured)
@@ -57,7 +57,7 @@ SEGMENTS = [
     dict(id="s2", kind="3d", shot="C", vo="s2", dur=vo("s2") + 0.3),
     dict(id="k1", kind="3d", shot="D", vo="k1", dur=vo("k1") + 0.2),
     dict(id="k2", kind="3d", shot="E", vo="k2", dur=vo("k2") + 0.2),
-    dict(id="k2b", kind="tower", vo="k2b", dur=vo("k2b") + 0.3),  # old tower shot F, then the HTML relay chart
+    dict(id="k2b", kind="html", vo="k2b", dur=vo("k2b") + 0.3),  # power chart for the whole segment (v4: tower shot dropped)
     dict(id="k3", kind="dash", vo="k3", dur=vo("k3") + 0.2),
     dict(id="k4", kind="dash", vo="k4", dur=vo("k4") + 0.2),
     dict(id="k5", kind="dash", vo="k5", dur=vo("k5") + 0.3),  # dashboard "Dự phòng" view, results/k5 held-out

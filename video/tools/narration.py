@@ -1,4 +1,4 @@
-"""Voice-over (Vietnamese), v3 13/12/2026 (v2 09/12: git history). `sub` is the on-screen subtitle; the TTS text is derived from it.
+"""Voice-over (Vietnamese), v4 22/12/2026 (new r2; v3 13/12, v2 09/12: git history). `sub` is the on-screen subtitle; the TTS text is derived from it.
 
 say(): numbers and English terms are spelled for vi-VN-NamMinhNeural through PRON and SAY_OVERRIDE.
 Change a pronunciation in PRON only, then rerun make_vo.py.
@@ -41,8 +41,8 @@ VO = [  # (key, subtitle)
            "ban chỉ huy xã biết thôn nào sắp mất sóng, để đưa điện thoại vệ tinh tới đúng chỗ."),
     ("k5", "Trước mùa bão, TelcoAlive chỉ ra nên đặt đầu cuối vệ tinh ở đâu: mười đầu cuối giảm 68% số người "
            "mất kênh cứu hộ quá một ngày khi đứt viba; mười bộ ắc quy thêm chỉ giảm chưa tới 10%."),
-    ("r2", "Chín tình huống thiên tai, mỗi tình huống 50 kịch bản giữ riêng: TelcoAlive hơn làm tay ở từng kịch bản; "
-           "khi có viba, giữ thêm 10 đến 22% dân-giờ có liên lạc."),
+    ("r2", "Chín tình huống thiên tai, mỗi tình huống 50 kịch bản: TelcoAlive đều hơn làm tay. "
+           "Khi đứt viba, số người bị cô lập quá một ngày giảm 60%."),  # C1, results/stress/README.md
     ("e1", "Vòng tới: dữ liệu ẩn danh của nhà mạng, mạng 5G phần mềm chuẩn O-RAN, "
            "và trạm mini có ắc quy thật trên Raspberry Pi và Hailo."),
     ("e2", "TelcoAlive: giữ cho còn sóng, để mọi lời kêu cứu đều đến được."),
@@ -58,6 +58,7 @@ SAY_OVERRIDE = {  # numbers the voice must read in words
     "50 kịch bản": "năm mươi kịch bản",
     "10 đến 22%": "mười đến hai mươi hai phần trăm",
     "68%": "sáu mươi tám phần trăm",
+    "60%": "sáu mươi phần trăm",
     "10%": "mười phần trăm",
 }
 

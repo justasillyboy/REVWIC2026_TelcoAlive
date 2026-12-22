@@ -26,9 +26,13 @@ DASH_URL, MOTION_URL = "http://127.0.0.1:8766/index.html", "http://127.0.0.1:876
 DASH = {
     "k3": dict(parts=[(0.0, "site", "kit", 8.0, 8.4), (0.6, "site", "estimate", 8.4, 8.8)],
                callout=(0.76, "<div class='c-k'>Không biết ắc quy thật</div><div class='c-v'>+8.155 người</div>"
-                              "<div class='c-s'>bị cô lập quá 24 giờ · tệ hơn ở 50/50 kịch bản</div>")),
-    "k4": dict(parts=[(0.0, "ops", None, 5.0, 7.0), (0.58, "commune", None, 19.5, 22.0)], callout=None),
-    "k5": dict(parts=[(0.0, "backup", None, 30.0, 30.0)], callout=None),  # static view; the compose camera moves
+                              "<div class='c-s'>bị cô lập quá 24 giờ · tệ hơn ở 50/50 kịch bản</div>"),
+               # opaque and exactly over the two lower cards, so no dashboard text shows under it
+               css="#callout{left:906px!important;top:444px!important;width:992px!important;height:259px!important;"
+                   "background:#0d1626!important;padding:44px 36px!important}"),
+    "k4": dict(parts=[(0.0, "ops", None, 5.0, 7.0), (0.47, "commune", None, 19.5, 22.0)], callout=None),
+    # static view; the compose camera moves. The KPI row is one outage replay, not the K5 result, so it is left out here
+    "k5": dict(parts=[(0.0, "backup", None, 30.0, 30.0)], callout=None, css=".kpis{display:none!important}"),
 }
 
 
@@ -48,14 +52,14 @@ async def main():
             errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
             for seg in SEGMENTS:
-                if seg["kind"] not in ("html", "dash", "tower") or (args and seg["id"] not in args):
+                if seg["kind"] not in ("html", "dash") or (args and seg["id"] not in args):
                     continue
                 d = OUT / seg["id"]
                 d.mkdir(parents=True, exist_ok=True)
                 n = seg["frames"]
                 frames = [int(n * u) for u in (0.3, 0.97)] if STILL else list(range(n))
                 t0 = time.time()
-                if seg["kind"] in ("html", "tower"):
+                if seg["kind"] == "html":
                     await pg.goto(MOTION_URL)
                     await pg.evaluate(f"MOTION.load('{seg['id']}', {seg['dur']})")
                     for i in frames:
@@ -65,6 +69,8 @@ async def main():
                     plan = DASH[seg["id"]]
                     await pg2.goto(DASH_URL)
                     await pg2.evaluate("window.TA.ready")
+                    if plan.get("css"):
+                        await pg2.add_style_tag(content=plan["css"])
                     parts = plan["parts"]
                     for i in frames:
                         u = i / max(n - 1, 1)
