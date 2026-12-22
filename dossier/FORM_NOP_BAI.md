@@ -21,17 +21,15 @@ Form chính là đơn đăng ký: không có ô riêng cho WIC-01 hay cho video.
 
 **Khu vực:** Miền Nam · **Số thành viên:** 03 (cố vấn không tính vào số thành viên)
 
-**Tên đề tài dự kiến:** TelcoAlive: Điều phối phát sóng 4G/5G liên nhà mạng giữ liên lạc vùng núi khi thiên tai mất điện
+**Tên đề tài dự kiến:** TelcoAlive: Điều phối 5G/4G đa nhà mạng giữ sóng cứu hộ vùng núi khi thiên tai mất điện
 
 **Nhóm lĩnh vực:** Nông thôn thông minh và hòa nhập số (khớp mục "Nhóm chủ đề" của WIC-02)
 
 **Mô tả tóm tắt (≤ 200 từ):**
 
-Bão Yagi (9/2024) làm 6.285 trạm ngừng phát sóng, phần lớn vì mất điện lưới. Khi mất điện, các nhà mạng phát sóng luân phiên bằng tay, nhưng chưa có công cụ nào trả lời: bật trạm nào, của mạng nào, lúc nào để nhiều người nhất còn gọi được cứu hộ.
+Bão Yagi (9/2024) làm 6.285 trạm ngừng phát sóng, phần lớn vì mất điện. Nhà mạng luân phiên phát sóng thủ công, chưa có công cụ công khai nào trả lời: bật trạm nào, của mạng nào, lúc nào để nhiều người nhất còn gọi được cứu hộ. TelcoAlive là bộ điều phối trung lập cho ba nhà mạng, gồm: (1) bản đồ phụ thuộc theo địa hình, dân số, cây viba; (2) bộ lập lịch mỗi 15 phút: qua O-RAN tắt lớp dung lượng (5G, 4G băng cao), giữ lớp phủ sóng, roaming khẩn cấp; (3) lớp dữ liệu ắc quy và bộ đo ở trạm trọng yếu; (4) bảng điều hành, kỹ sư duyệt mọi lệnh; (5) kế hoạch đặt đầu cuối vệ tinh trước mùa bão.
 
-TelcoAlive là bộ điều phối trung lập cho cả ba nhà mạng, gồm năm chức năng: (1) bản đồ phụ thuộc theo địa hình, dân số và chuỗi viba; (2) bộ lập lịch mỗi 15 phút, qua giao diện mở O-RAN tắt 5G và 4G băng cao, giữ một sóng 4G băng thấp; (3) lớp dữ liệu ắc quy trạm; (4) bảng điều hành, kỹ sư nhà mạng duyệt mọi lệnh; (5) kế hoạch đặt đầu cuối vệ tinh trước mùa bão.
-
-Trên bản sao số huyện Bảo Yên cũ (Lào Cai, trạm tổng hợp), TelcoAlive hơn luân phiên thủ công ở cả 9 tình huống thiên tai vùng núi, trên từng kịch bản giữ riêng. Khi đứt viba, số người bị cô lập quá 24 giờ giảm 60%. Mười đầu cuối vệ tinh đặt theo TelcoAlive giảm 51–68% số người mất kênh cứu hộ quá một ngày.
+Trên mô phỏng huyện Bảo Yên cũ, Lào Cai (trạm tổng hợp), TelcoAlive giữ nhiều dân-giờ liên lạc hơn luân phiên thủ công ở 9/9 tình huống thiên tai, 50/50 kịch bản mỗi tình huống. Khi đứt viba, số người cô lập quá 24 giờ giảm 60%; 10 đầu cuối vệ tinh giảm thêm 51-68% số người mất kênh cứu hộ quá một ngày.
 
 ## Tệp nén
 
